@@ -1,139 +1,1530 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Slimes Hub | Delivery & Transfer</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Линия фронта — 1944</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#171c1a;
+  --panel:#222b26;
+  --border:#465044;
+  --gold:#d7b875;
+  --text:#e8e4d3;
+  --muted:#9da99b;
+}
+body{
+  margin:0;
+  background:radial-gradient(ellipse at top,#303c33,#121714 80%);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+}
+header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px 25px;
+  background:#171e1a;
+  border-bottom:1px solid var(--border);
+  gap:12px;
+  flex-wrap:wrap;
+}
+.logo{
+  font-family:Georgia,serif;
+  letter-spacing:5px;
+  font-size:25px;
+  color:var(--gold);
+  font-weight:bold;
+}
+.subtitle{
+  color:#879788;
+  font-size:10px;
+  letter-spacing:4px;
+  margin-top:5px;
+}
+button,select{
+  border:1px solid #65705a;
+  background:#364536;
+  color:var(--text);
+  padding:12px 15px;
+  border-radius:4px;
+  font-size:13px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.15s;
+}
+button:hover:not(:disabled){
+  background:#52644c;
+  transform:translateY(-1px);
+}
+button:disabled{
+  opacity:.4;
+  cursor:default;
+}
+button.active{
+  background:#947333;
+  border-color:#e1bd72;
+}
+select{max-width:100%}
+main{
+  max-width:1450px;
+  margin:auto;
+  padding:20px;
+}
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:15px;
+  flex-wrap:wrap;
+}
+h1{
+  font-family:Georgia,serif;
+  font-size:25px;
+  margin:0 0 5px;
+  font-weight:normal;
+}
+.small{
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.6;
+}
+.layout{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 280px;
+  gap:15px;
+}
+.mapframe{
+  background:#383c30;
+  padding:8px;
+  border:1px solid #827858;
+  box-shadow:0 15px 45px #0006;
+  border-radius:5px;
+  position:relative;
+}
+canvas{
+  display:block;
+  width:100%;
+  height:auto;
+  touch-action:none;
+  cursor:crosshair;
+}
+.panel{
+  border:1px solid var(--border);
+  background:var(--panel);
+  padding:15px;
+  border-radius:5px;
+  margin-bottom:12px;
+}
+.label{
+  text-transform:uppercase;
+  font-size:11px;
+  letter-spacing:2px;
+  color:var(--gold);
+  margin-bottom:12px;
+  font-weight:bold;
+}
+.turn{
+  font-size:28px;
+  font-family:Georgia,serif;
+  color:#f4e9ca;
+}
+.row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:8px 0;
+  font-size:13px;
+  gap:8px;
+}
+.status{
+  color:#adc895;
+  font-size:12px;
+  border-left:3px solid #7b9c67;
+  background:#17251d;
+  padding:10px;
+  line-height:1.5;
+  margin:12px 0;
+}
+.controls{
+  display:grid;
+  gap:8px;
+}
+.end{
+  background:#863b30;
+  border-color:#bc6350;
+  padding:17px;
+  letter-spacing:1px;
+}
+.end:hover:not(:disabled){background:#aa4b39}
+.legend{
+  display:flex;
+  gap:17px;
+  font-size:11px;
+  color:#aeb5a7;
+  flex-wrap:wrap;
+  padding:12px 3px;
+}
+.dot{
+  display:inline-block;
+  width:12px;
+  height:9px;
+  margin-right:5px;
+  border-radius:2px;
+}
+#log{
+  height:145px;
+  overflow:auto;
+  font-size:12px;
+  line-height:1.6;
+  scrollbar-color:#586b55 #1a211d;
+}
+.event{
+  border-bottom:1px solid #ffffff0d;
+  padding:5px 0;
+  color:#c6cbbb;
+}
+.hint{
+  background:#1b231e;
+  padding:12px;
+  color:#bfc9b7;
+  border:1px solid #3d4b3e;
+  font-size:13px;
+  line-height:1.6;
+  border-radius:4px;
+}
+#unitInfo{
+  min-height:110px;
+  font-size:13px;
+  line-height:1.7;
+}
+.bar{
+  height:6px;
+  background:#101713;
+  border-radius:5px;
+  overflow:hidden;
+  margin:7px 0;
+}
+.bar div{height:100%;background:#8baa70}
+#overlay{
+  position:fixed;
+  inset:0;
+  background:#09100bd9;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:10;
+  padding:20px;
+}
+.modal{
+  max-width:460px;
+  width:100%;
+  border:1px solid #a18a54;
+  padding:35px;
+  text-align:center;
+  background:#253027;
+  box-shadow:0 25px 100px #000;
+}
+.modal h2{
+  color:var(--gold);
+  font-family:Georgia,serif;
+  font-size:33px;
+}
+.modal p{
+  line-height:1.7;
+  font-size:15px;
+}
+.modal button{margin:5px}
+@media(max-width:900px){
+ .layout{grid-template-columns:1fr}
+ main{padding:9px}
+ header{padding:14px}
+ .logo{font-size:19px}
+ .mapframe{padding:4px}
+ aside{
+   display:grid;
+   grid-template-columns:1fr 1fr;
+   gap:8px;
+ }
+ .panel{margin-bottom:0}
+}
+@media(max-width:520px){
+ aside{grid-template-columns:1fr}
+ .logo{letter-spacing:3px}
+ h1{font-size:21px}
+}
+</style>
 </head>
 <body>
 
-<div class="container">
-    <div class="header">
-        <h3 style="margin:0">📦 Slimes Hub</h3>
-        <button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<header>
+  <div>
+    <div class="logo">★ ЛИНИЯ ФРОНТА</div>
+    <div class="subtitle">ВОСТОЧНЫЙ ФРОНТ • 1944</div>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <select id="levelSelect"></select>
+    <button id="restart">↻ Заново</button>
+  </div>
+</header>
+
+<main>
+  <div class="topbar">
+    <div>
+      <h1 id="mission"></h1>
+      <div class="small" id="brief"></div>
     </div>
+    <div class="small" id="phase"></div>
+  </div>
 
-    <div class="nav-tabs">
-        <button class="tab-btn active" id="btn-delivery" onclick="openTab('delivery')">ДОСТАВКА</button>
-        <button class="tab-btn" id="btn-track" onclick="openTab('track')">ТРЕКИНГ</button>
-        <button class="tab-btn" id="btn-transfer" onclick="openTab('transfer')">ПЕРЕВОДЫ</button>
-    </div>
+  <div class="layout">
+    <section>
+      <div class="mapframe">
+        <canvas id="map" width="990" height="660"></canvas>
+      </div>
+      <div class="legend">
+        <span><i class="dot" style="background:#a83e33"></i>Наши войска</span>
+        <span><i class="dot" style="background:#435768"></i>Противник</span>
+        <span><i class="dot" style="background:#777a71"></i>Последние данные</span>
+        <span><i class="dot" style="background:#ebc660"></i>Ключевая позиция</span>
+      </div>
+      <div class="hint" id="hint">
+        Выбери дивизию и перетащи её на нужную клетку.
+        Можно также последовательно нажать на дивизию и пункт назначения.
+      </div>
+    </section>
 
-    <!-- ДОСТАВКА -->
-    <div id="section-delivery" class="section active">
-        <div class="form-group">
-            <label>Тариф:</label>
-            <select id="tariff" onchange="calculate()">
-                <option value="0.09">Super Economy ($0.09) - до 3 дней</option>
-                <option value="0.29">Economy ($0.29) - 1-2 дня</option>
-                <option value="0.49">Standard ($0.49) - Трекинг</option>
-                <option value="0.69">FreeFast ($0.69) - Без очереди</option>
-                <option value="0.99">Speedy Delivery ($0.99) - День в день</option>
-                <option value="1.19">SuperFast ($1.19) - SMS Трекинг</option>
-                <option value="1.49">Express ($1.49) - 30 минут</option>
-                <option value="1.99" id="universal-opt">Universal ($1.99) - до 10кг</option>
-                <option value="2.59">International ($2.59) - Другие отряды</option>
-                <option value="0">Самовывоз (Бесплатно)</option>
-            </select>
+    <aside>
+      <div class="panel">
+        <div class="label">Оперативная обстановка</div>
+        <div class="turn" id="turn"></div>
+        <div class="row"><span>Наши дивизии</span><b id="ours"></b></div>
+        <div class="row"><span>Враг в поле зрения</span><b id="enemies"></b></div>
+        <div class="row"><span>Под контролем</span><b id="control"></b></div>
+        <div class="status" id="aiStatus"></div>
+        <div class="controls">
+          <button id="scout">✈ Воздушная разведка</button>
+          <button id="cancel">× Отменить приказы</button>
+          <button class="end" id="end">ЗАВЕРШИТЬ ХОД →</button>
         </div>
+      </div>
 
-        <div class="grid-2">
-            <div class="form-group">
-                <label id="w-label">Вес (г): [Макс 3кг]</label>
-                <input type="number" id="weight" value="100" oninput="calculate()">
-            </div>
-            <div class="form-group">
-                <label>Стоимость заказа ($):</label>
-                <input type="number" id="orderSum" value="0" oninput="calculate()">
-            </div>
-        </div>
+      <div class="panel">
+        <div class="label">Выбранное соединение</div>
+        <div id="unitInfo">Выберите свою дивизию на карте.</div>
+      </div>
 
-        <div class="form-group">
-            <label>Страхование:</label>
-            <select id="insurance" onchange="calculate()">
-                <option value="none">Без страхования</option>
-                <option value="initial">Начальное ($1 за каждые $5)</option>
-                <option value="basic">Базовое ($3 за каждые $10)</option>
-                <option value="full">Полное ($5 за 10г)</option>
-                <option value="delivery">Страхование доставки ($2 за 15г)</option>
-            </select>
-        </div>
+      <div class="panel">
+        <div class="label">Журнал штаба</div>
+        <div id="log"></div>
+      </div>
+    </aside>
+  </div>
+</main>
 
-        <div class="form-group">
-            <label>Оформление / Документы:</label>
-            <select id="docs" onchange="calculate()">
-                <option value="schengen">Schengen VISA ($1, без налога)</option>
-                <option value="west">West Euro Visa ($1.50, без налога)</option>
-                <option value="other">Прочие документы ($1 + 18% сборы)</option>
-                <option value="none">Без документов ($2.50)</option>
-            </select>
-        </div>
-
-        <label>Дополнительные услуги:</label>
-        <div class="services-grid">
-            <label><input type="checkbox" class="extra" value="2.99" onchange="calculate()"> Ускор. обработка</label>
-            <label><input type="checkbox" class="extra" value="5.99" onchange="calculate()"> Декларация (профи)</label>
-            <label><input type="checkbox" class="extra" value="2.99" onchange="calculate()"> Ускор. сборка</label>
-            <label><input type="checkbox" class="extra" value="5" onchange="calculate()"> Фото ч/б (физ)</label>
-            <label><input type="checkbox" class="extra" value="8" onchange="calculate()"> Фото цвет (цифра)</label>
-            <label><input type="checkbox" class="extra" value="2" onchange="calculate()"> Фото на весах</label>
-        </div>
-
-        <div class="form-group" style="margin-top:15px">
-            <label>Способ получения:</label>
-            <select id="method" onchange="toggleAddr()">
-                <option value="0">В отделении (Бесплатно)</option>
-                <option value="0.49">До двери ($0.49)</option>
-                <option value="0.89">В руки ($0.89)</option>
-                <option value="1.5">Партнер (~$1.50)</option>
-            </select>
-        </div>
-
-        <div id="addr-fields" class="hidden">
-            <label style="color:var(--primary)">Адрес встречи:</label>
-            <div class="grid-2">
-                <input type="text" id="a1" placeholder="Корпус">
-                <input type="text" id="a2" placeholder="Комната">
-                <input type="text" id="a3" placeholder="Имя получателя">
-                <input type="text" id="a4" placeholder="Zip-code">
-            </div>
-        </div>
-
-        <div class="price-card">ИТОГО К ОПЛАТЕ: $<span id="total-del">0.00</span></div>
-        <button class="btn-action" id="btn-del-main" onclick="processOrder('delivery')">ОФОРМИТЬ ДОСТАВКУ</button>
-    </div>
-
-    <!-- ТРЕКИНГ -->
-    <div id="section-track" class="section">
-        <div class="info-box">Введите трек-номер для проверки статуса.</div>
-        <input type="text" id="track-input" placeholder="SLM-XXX-X">
-        <button class="btn-action" style="margin-top:15px" onclick="checkTrackFromSheet()">ПРОВЕРИТЬ</button>
-        <div id="track-status-res" class="status-res"></div>
-    </div>
-
-    <!-- ПЕРЕВОДЫ -->
-    <div id="section-transfer" class="section">
-        <div class="info-box">Swift-Bypass: обход санкций. Комиссия 5%.</div>
-        <div class="form-group">
-            <label>Сумма перевода ($):</label>
-            <input type="number" id="trans-amount" value="100" oninput="calcTrans()">
-        </div>
-        <div class="form-group">
-            <label>Страна назначения:</label>
-            <input type="text" id="trans-country" placeholder="Куда отправляем?">
-        </div>
-        <div class="price-card">К ПОЛУЧЕНИЮ: $<span id="total-trans">95.00</span></div>
-        <button class="btn-action" onclick="processOrder('transfer')">ЗАЯВКА НА ПЕРЕВОД</button>
-    </div>
-
-    <div id="copy-box" class="copy-box">
-        <p>Отправьте на: <strong>slimes.upon-7k@icloud.com</strong></p>
-        <div id="email-text" class="email-pre"></div>
-        <button class="copy-btn" onclick="copyResult()">КОПИРОВАТЬ</button>
-    </div>
+<div id="overlay">
+  <div class="modal">
+    <div class="label">Сводка командования</div>
+    <h2 id="resultTitle"></h2>
+    <p id="resultText"></p>
+    <button id="again">Переиграть</button>
+    <button id="next">Следующая операция →</button>
+  </div>
 </div>
 
-<script src="script.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const canvas = $("map");
+const ctx = canvas.getContext("2d");
+
+const W=9,H=6,S=110;
+const RED="#a53c30",BLUE="#435869";
+
+const types={
+  I:{name:"Стрелковая",hp:8,move:1,sight:1},
+  T:{name:"Танковая",hp:12,move:2,sight:1},
+  M:{name:"Моторизованная",hp:9,move:2,sight:1},
+  G:{name:"Гвардейская",hp:11,move:1,sight:1},
+  R:{name:"Разведывательная",hp:6,move:3,sight:2}
+};
+
+const terrain={
+  ".":{name:"Поле",bonus:0},
+  F:{name:"Лес",bonus:.30},
+  V:{name:"Деревня",bonus:.25},
+  C:{name:"Город",bonus:.50},
+  H:{name:"Высота",bonus:.35}
+};
+
+const levels=[
+{
+ title:"01. Первый рубеж",
+ brief:"Июнь 1944 года. Удержите не менее двух ключевых позиций.",
+ turns:7,
+ map:[
+ "..F...F..",
+ ".F..V..F.",
+ "...H..F..",
+ ".F..C....",
+ "..F...H..",
+ "....V..F."
+ ],
+ names:["Дубровка","Красное","Малиновка"],
+ p:[["I",3,1],["G",4,3],["I",3,5],["T",2,2],["M",2,4]],
+ e:[["I",6,0],["I",6,2],["T",7,3],["I",6,5]],
+ aggression:0.65
+},
+{
+ title:"02. Сосновый бор",
+ brief:"Июль 1944 года. Леса скрывают перемещения противника.",
+ turns:8,
+ map:[
+ "FF..FFF..",
+ ".F..V.FF.",
+ "..FFF..F.",
+ ".F..V.F..",
+ "FF.F..FF.",
+ "...FV..F."
+ ],
+ names:["Сосновка","Лесное","Ольховка"],
+ p:[["I",3,1],["I",4,3],["G",3,5],["R",2,2],["M",2,4]],
+ e:[["I",6,1],["G",7,2],["I",6,4],["M",7,5],["T",8,0]],
+ aggression:0.8
+},
+{
+ title:"03. Стальной кулак",
+ brief:"Август 1944 года. Ожидается прорыв танковых соединений.",
+ turns:8,
+ map:[
+ "..H...F..",
+ "....V....",
+ ".F....H..",
+ "...HC....",
+ "..F......",
+ ".H..V..F."
+ ],
+ names:["Васильево","Заречье","Курганы"],
+ p:[["I",4,1],["G",3,3],["I",4,5],["T",2,2],["T",2,4],["R",1,3]],
+ e:[["T",7,0],["I",6,1],["T",7,2],["T",8,4],["I",6,5],["M",7,3]],
+ aggression:1.05
+},
+{
+ title:"04. Последний резерв",
+ brief:"Сентябрь 1944 года. Удержите рубеж в условиях превосходства врага.",
+ turns:9,
+ map:[
+ ".F.H..F..",
+ "..F.V..F.",
+ "....F.H..",
+ ".H.FC....",
+ "..F...F..",
+ ".F..V..H."
+ ],
+ names:["Берёзки","Новоград","Петровка"],
+ p:[["G",4,1],["G",4,3],["I",4,5],["T",2,3],["M",2,1],["R",2,5]],
+ e:[["T",7,1],["I",6,0],["G",7,3],["I",6,4],
+    ["T",8,5],["M",8,2],["I",7,5],["M",8,0]],
+ aggression:1.2
+}
+];
+
+let levelIndex=0,L,units,objectives,turn;
+let selected=null,orders=new Map(),enemyOrders=[];
+let intel=new Map(),recon=null,reconUsed=false,reconMode=false;
+let phase="planning",drag=null,hover=null;
+let particles=[],texts=[],smoke=[],tracks=[];
+let background,animation=null;
+let uid=0,ourLosses=0,theirLosses=0;
+let attackFocus=0;
+let lastTime=0;
+
+levels.forEach((l,i)=>{
+ const o=document.createElement("option");
+ o.value=i;o.textContent=l.title;
+ $("levelSelect").appendChild(o);
+});
+
+const key=(x,y)=>x+","+y;
+const center=(x,y)=>({x:x*S+55,y:y*S+55});
+const inside=(x,y)=>x>=0&&x<W&&y>=0&&y<H;
+const dist=(a,b)=>Math.max(Math.abs(a.x-b.x),Math.abs(a.y-b.y));
+const same=(a,b)=>a.x===b.x&&a.y===b.y;
+const ground=(x,y)=>L.map[y][x];
+const living=()=>units.filter(u=>u.hp>0);
+const friendly=()=>living().filter(u=>u.side===0);
+const hostile=()=>living().filter(u=>u.side===1);
+const byId=id=>units.find(u=>u.id===id);
+
+function randomGen(seed){
+ return ()=>{
+  seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+  return seed/4294967296;
+ };
+}
+
+function addLog(message,color){
+ const e=document.createElement("div");
+ e.className="event";
+ e.textContent=message;
+ if(color)e.style.color=color;
+ $("log").prepend(e);
+}
+
+function createUnit(data,side){
+ const [type,x,y]=data;
+ const id=++uid;
+ return {
+  id,type,x,y,side,
+  hp:types[type].hp,
+  max:types[type].hp,
+  number:(side?17:23)+id*7
+ };
+}
+
+function loadLevel(i){
+ levelIndex=i;
+ L=levels[i];
+ $("levelSelect").value=i;
+ $("overlay").style.display="none";
+ $("mission").textContent=L.title;
+ $("brief").textContent=L.brief;
+ $("log").innerHTML="";
+ uid=0;turn=1;
+ ourLosses=0;theirLosses=0;
+ units=[
+  ...L.p.map(a=>createUnit(a,0)),
+  ...L.e.map(a=>createUnit(a,1))
+ ];
+ objectives=[];
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  if("CV".includes(ground(x,y))){
+   objectives.push({x,y,owner:0,name:L.names[objectives.length]});
+  }
+ }
+ intel=new Map();
+ hostile().forEach(u=>{
+  intel.set(u.id,{x:u.x,y:u.y,turn:0});
+ });
+ particles=[];texts=[];smoke=[];tracks=[];
+ animation=null;
+ drag=null;
+ attackFocus=Math.floor(Math.random()*3);
+ buildBackground();
+ addLog("Приказ: удержать не менее двух позиций до конца операции.");
+ addLog("Противник обнаружен на восточном направлении.");
+ startTurn();
+}
+
+function visible(p){
+ if(recon&&dist(p,recon)<=1)return true;
+ return friendly().some(u=>dist(u,p)<=types[u.type].sight);
+}
+
+function refreshIntel(){
+ for(const [id,m] of intel){
+  const u=byId(id);
+  if(visible(m)&&(!u||u.hp<=0||!same(u,m))){
+   intel.delete(id);
+  }
+ }
+ hostile().forEach(u=>{
+  if(visible(u)){
+   intel.set(u.id,{x:u.x,y:u.y,turn});
+  }
+ });
+}
+
+function reachable(u){
+ const result=[];
+ const max=types[u.type].move;
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  if(dist(u,{x,y})<=max)result.push({x,y});
+ }
+ return result;
+}
+
+/*
+  ПЛАНИРОВАНИЕ ПРОТИВНИКА
+
+  Эта функция вызывается ровно один раз в начале хода.
+  Она не читает приказы игрока, выбранную дивизию,
+  положение курсора или результаты будущей разведки.
+*/
+function planEnemy(){
+ const snapshot=living().map(u=>({...u}));
+ const enemies=snapshot.filter(u=>u.side===1);
+ const spotted=snapshot.filter(u=>
+  u.side===0&&enemies.some(e=>dist(e,u)<=types[e.type].sight)
+ );
+ const planned=[];
+ const reserved=new Map();
+
+ if(turn===1||turn%3===0){
+  let best=-Infinity;
+  objectives.forEach((o,i)=>{
+   const defence=spotted
+    .filter(u=>dist(o,u)<=1)
+    .reduce((s,u)=>s+u.hp,0);
+   const score=(o.owner===0?12:0)-defence*.45+Math.random()*9;
+   if(score>best){best=score;attackFocus=i;}
+  });
+ }
+
+ for(const u of enemies){
+  const nearest=[...objectives].sort((a,b)=>dist(u,a)-dist(u,b))[0];
+  const target=Math.random()<.58?objectives[attackFocus]:nearest;
+  let best=-Infinity,dest={x:u.x,y:u.y};
+
+  for(const p of reachable(u)){
+   const obj=objectives.find(o=>same(o,p));
+   const enemy=spotted.filter(v=>same(v,p));
+   const power=enemy.reduce((s,v)=>s+v.hp,0);
+   const count=reserved.get(key(p.x,p.y))||0;
+
+   let score=-dist(p,target)*5;
+   score+=terrain[ground(p.x,p.y)].bonus*4;
+   score+=Math.random()*3;
+   if(obj)score+=obj.owner===0?7:3;
+   if(power>0)score+=(u.hp-power)*.65+3*L.aggression;
+   if(power>u.hp*1.4)score-=5;
+   if(u.type==="T"&&ground(p.x,p.y)==="F")score-=3;
+   if(count>=2)score-=12;
+   else if(count===1)score-=1;
+   if(same(p,u)&&!obj)score-=1.5;
+
+   if(score>best){
+    best=score;
+    dest={x:p.x,y:p.y};
+   }
+  }
+
+  reserved.set(key(dest.x,dest.y),
+    (reserved.get(key(dest.x,dest.y))||0)+1);
+
+  planned.push(Object.freeze({
+   id:u.id,x:dest.x,y:dest.y
+  }));
+ }
+ return Object.freeze(planned);
+}
+
+function startTurn(){
+ phase="planning";
+ selected=null;
+ orders.clear();
+ recon=null;
+ reconUsed=false;
+ reconMode=false;
+ refreshIntel();
+
+ // Сначала фиксируются приказы ИИ.
+ enemyOrders=planEnemy();
+
+ // И только затем управление получает игрок.
+ $("hint").textContent=
+  "Приказы противника уже зафиксированы. Распределите силы и проведите разведку.";
+ addLog("Ход "+turn+": начато планирование.", "#d7b875");
+ updateUI();
+}
+
+function updateUI(){
+ const ready=phase==="planning";
+ $("turn").textContent="Ход "+turn+" / "+L.turns;
+ $("ours").textContent=friendly().length;
+ $("enemies").textContent=hostile().filter(visible).length;
+ $("control").textContent=objectives.filter(o=>o.owner===0).length+" / 3";
+ $("aiStatus").textContent=ready
+  ?"🔒 Противник уже отдал приказы. Изменить их он не сможет."
+  :phase==="finished"?"Операция завершена.":"Идёт исполнение приказов…";
+ $("phase").textContent=ready
+  ?"ШТАБ • ПЛАНИРОВАНИЕ"
+  :phase==="finished"?"ОПЕРАЦИЯ ЗАВЕРШЕНА":"БОЕВЫЕ ДЕЙСТВИЯ";
+
+ $("scout").disabled=!ready||reconUsed;
+ $("scout").classList.toggle("active",reconMode);
+ $("scout").textContent=reconUsed
+  ?"☑ Разведка проведена"
+  :reconMode?"✈ Выберите район":"✈ Воздушная разведка";
+ $("end").disabled=!ready;
+ $("cancel").disabled=!ready||orders.size===0;
+ $("end").textContent="ЗАВЕРШИТЬ ХОД →";
+ $("restart").disabled=!ready;
+ $("levelSelect").disabled=!ready;
+
+ if(selected&&selected.hp>0){
+  const u=selected;
+  const t=types[u.type];
+  const dest=orders.get(u.id);
+  $("unitInfo").innerHTML=`
+   <b style="color:#e1c582">${u.number}-я ${t.name.toLowerCase()}</b>
+   <br>Боеспособность: ${u.hp} / ${u.max}
+   <div class="bar"><div style="width:${100*u.hp/u.max}%"></div></div>
+   Подвижность: ${t.move} кл.<br>
+   Обзор: ${t.sight} кл.<br>
+   ${terrain[ground(u.x,u.y)].name}
+   • Оборона +${Math.round(terrain[ground(u.x,u.y)].bonus*100)}%
+   <br><span style="color:#a4c79b">${
+    dest?"Приказ: "+String.fromCharCode(65+dest.x)+(dest.y+1)
+    :"Удерживать позицию"}</span>`;
+ }else{
+  $("unitInfo").textContent="Выберите свою дивизию на карте.";
+ }
+}
+
+function buildBackground(){
+ background=document.createElement("canvas");
+ background.width=990;
+ background.height=660;
+ const g=background.getContext("2d");
+ const rand=randomGen(210+levelIndex*381);
+
+ g.fillStyle="#a5a078";
+ g.fillRect(0,0,990,660);
+
+ for(let i=0;i<260;i++){
+  g.fillStyle=rand()<.5?"#84905a35":"#c9b78035";
+  g.beginPath();
+  g.ellipse(rand()*990,rand()*660,20+rand()*75,
+   10+rand()*42,rand()*3,0,Math.PI*2);
+  g.fill();
+ }
+
+ for(let i=0;i<17000;i++){
+  g.fillStyle=rand()<.5?"#252f2111":"#fff8ce15";
+  g.fillRect(rand()*990,rand()*660,rand()*3+1,rand()*2+1);
+ }
+
+ for(let i=0;i<35;i++){
+  const x=rand()*990,y=rand()*660;
+  g.strokeStyle="#625d3f26";
+  g.lineWidth=1;
+  for(let n=0;n<3;n++){
+   g.beginPath();
+   g.ellipse(x,y,40+n*9,19+n*7,0.2,0,Math.PI*2);
+   g.stroke();
+  }
+ }
+
+ function road(points){
+  for(const [color,width] of [["#726844",10],["#d2bc8d",6]]){
+   g.strokeStyle=color;
+   g.lineWidth=width;
+   g.lineJoin="round";
+   g.beginPath();
+   points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));
+   g.stroke();
+  }
+ }
+
+ road([[0,380],[180,350],[345,400],[495,385],
+  [660,335],[830,365],[990,325]]);
+ road([[450,0],[495,165],[460,260],[495,385],
+  [520,485],[495,605],[510,660]]);
+ road([[0,120],[180,155],[300,125],[495,165],
+  [650,155],[810,100],[990,135]]);
+
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  const {x:cx,y:cy}=center(x,y);
+  const t=ground(x,y);
+
+  if(t==="F"){
+   for(let i=0;i<42;i++){
+    const a=cx+(rand()-.5)*96;
+    const b=cy+(rand()-.5)*93;
+    const h=9+rand()*12;
+    g.fillStyle="#263c2b40";
+    g.beginPath();
+    g.ellipse(a+3,b+5,9,5,0,0,Math.PI*2);
+    g.fill();
+    g.fillStyle="#514b33";
+    g.fillRect(a-1,b,3,7);
+    g.fillStyle=["#425b3b","#526c43","#63774b","#3e5738"]
+      [Math.floor(rand()*4)];
+    g.beginPath();
+    g.moveTo(a,b-h);
+    g.lineTo(a-8,b+3);
+    g.lineTo(a+8,b+3);
+    g.closePath();
+    g.fill();
+   }
+  }
+
+  if(t==="H"){
+   for(let i=0;i<6;i++){
+    g.strokeStyle="#75674399";
+    g.lineWidth=1.5;
+    g.beginPath();
+    g.ellipse(cx,cy,46-i*6,34-i*4,-.4,0,Math.PI*2);
+    g.stroke();
+   }
+   g.fillStyle="#51482d";
+   g.font="bold 12px Georgia";
+   g.fillText("▲ "+Math.floor(150+rand()*120),cx-23,cy+4);
+  }
+
+  if(t==="C"||t==="V"){
+   g.fillStyle="#81775860";
+   g.beginPath();
+   g.ellipse(cx,cy,49,42,0,0,Math.PI*2);
+   g.fill();
+
+   for(let i=0;i<(t==="C"?26:13);i++){
+    const a=cx+(rand()-.5)*82;
+    const b=cy+(rand()-.5)*76;
+    const size=6+rand()*6;
+    g.save();
+    g.translate(a,b);
+    g.rotate((rand()-.5)*.7);
+    g.fillStyle="#493e32";
+    g.fillRect(-size/2+3,-5+3,size,10);
+    g.fillStyle=rand()<.5?"#8d6147":"#675c4f";
+    g.fillRect(-size/2,-5,size,10);
+    g.fillStyle="#b29776";
+    g.fillRect(-size/2,-5,size,3);
+    g.restore();
+   }
+  }
+ }
+
+ g.lineWidth=1;
+ g.strokeStyle="#3c48363e";
+ for(let x=0;x<=W;x++){
+  g.beginPath();
+  g.moveTo(x*S,0);g.lineTo(x*S,660);g.stroke();
+ }
+ for(let y=0;y<=H;y++){
+  g.beginPath();
+  g.moveTo(0,y*S);g.lineTo(990,y*S);g.stroke();
+ }
+
+ g.font="bold 12px Arial";
+ g.fillStyle="#343b2e";
+ for(let x=0;x<W;x++)g.fillText(String.fromCharCode(65+x),x*S+7,15);
+ for(let y=0;y<H;y++)g.fillText(y+1,6,y*S+55);
+
+ const vignette=g.createRadialGradient(495,330,220,495,330,600);
+ vignette.addColorStop(0,"#00000000");
+ vignette.addColorStop(1,"#30281832");
+ g.fillStyle=vignette;
+ g.fillRect(0,0,990,660);
+}
+
+function arrow(a,b,color,dashed=false){
+ const dx=b.x-a.x,dy=b.y-a.y;
+ const length=Math.hypot(dx,dy);
+ if(length<8)return;
+ const angle=Math.atan2(dy,dx);
+ const end={x:b.x-Math.cos(angle)*18,y:b.y-Math.sin(angle)*18};
+
+ ctx.save();
+ ctx.strokeStyle=color;
+ ctx.fillStyle=color;
+ ctx.lineWidth=5;
+ ctx.lineCap="round";
+ if(dashed)ctx.setLineDash([10,8]);
+ ctx.beginPath();
+ ctx.moveTo(a.x,a.y);
+ ctx.lineTo(end.x,end.y);
+ ctx.stroke();
+ ctx.setLineDash([]);
+ ctx.beginPath();
+ ctx.moveTo(end.x+Math.cos(angle)*10,end.y+Math.sin(angle)*10);
+ ctx.lineTo(end.x+Math.cos(angle+2.5)*13,end.y+Math.sin(angle+2.5)*13);
+ ctx.lineTo(end.x+Math.cos(angle-2.5)*13,end.y+Math.sin(angle-2.5)*13);
+ ctx.fill();
+ ctx.restore();
+}
+
+function rect(x,y,w,h,r=4){
+ ctx.beginPath();
+ ctx.roundRect(x,y,w,h,r);
+}
+
+function drawObjective(o,time){
+ const p=center(o.x,o.y);
+ const x=p.x,y=p.y;
+ const color=o.owner===0?"#982e25":"#304b63";
+
+ ctx.save();
+ ctx.strokeStyle="#ffe28a";
+ ctx.lineWidth=2+Math.sin(time*.003)*.6;
+ ctx.setLineDash([6,5]);
+ ctx.strokeRect(x-49,y-49,98,98);
+ ctx.setLineDash([]);
+
+ ctx.strokeStyle="#483e2f";
+ ctx.lineWidth=2;
+ ctx.beginPath();ctx.moveTo(x-39,y-15);ctx.lineTo(x-39,y-45);ctx.stroke();
+ ctx.fillStyle=color;
+ ctx.beginPath();
+ ctx.moveTo(x-39,y-45);
+ ctx.lineTo(x-17,y-42+Math.sin(time*.005)*2);
+ ctx.lineTo(x-19,y-29);
+ ctx.lineTo(x-39,y-32);
+ ctx.closePath();ctx.fill();
+
+ ctx.font="bold 13px Georgia";
+ ctx.textAlign="center";
+ const tw=ctx.measureText(o.name).width+15;
+ ctx.fillStyle="#222b24d9";
+ rect(x-tw/2,y+31,tw,19,3);ctx.fill();
+ ctx.fillStyle="#f1dca4";
+ ctx.fillText(o.name,x,y+45);
+ ctx.restore();
+}
+
+function token(u,x,y,options={}){
+ const {ghost=false,chosen=false,scale=1,moving=false}=options;
+ ctx.save();
+ ctx.translate(x,y);
+ ctx.scale(scale,scale);
+ if(ghost)ctx.globalAlpha=.62;
+
+ if(chosen){
+  ctx.strokeStyle="#ffe284";
+  ctx.lineWidth=3;
+  rect(-36,-27,72,55,6);
+  ctx.stroke();
+ }
+
+ ctx.shadowColor="#0009";
+ ctx.shadowBlur=5;
+ ctx.shadowOffsetY=4;
+ ctx.fillStyle=ghost?"#626861":u.side?BLUE:RED;
+ rect(-31,-22,62,44,4);
+ ctx.fill();
+ ctx.shadowColor="transparent";
+
+ ctx.strokeStyle=ghost?"#b4b7ad":"#eee3c9";
+ ctx.lineWidth=1.6;
+ if(ghost)ctx.setLineDash([4,3]);
+ rect(-29,-20,58,40,3);ctx.stroke();
+ ctx.setLineDash([]);
+
+ ctx.fillStyle="#f3e9d7";
+ ctx.textAlign="center";
+ ctx.font="bold 10px Arial";
+
+ if(ghost){
+  ctx.font="bold 24px Georgia";
+  ctx.fillText("?",0,5);
+  ctx.font="10px Arial";
+  ctx.fillText("ХОД "+u.turn,0,16);
+  ctx.restore();return;
+ }
+
+ ctx.fillText(u.number+" д.",0,-9);
+
+ ctx.strokeStyle="#f3e9d7";
+ ctx.lineWidth=1.7;
+ ctx.strokeRect(-21,-5,27,15);
+
+ if(u.type==="T"){
+  ctx.beginPath();
+  ctx.ellipse(-7,2.5,10,5,0,0,Math.PI*2);
+  ctx.stroke();
+ }else{
+  ctx.beginPath();
+  ctx.moveTo(-21,-5);ctx.lineTo(6,10);
+  ctx.moveTo(6,-5);ctx.lineTo(-21,10);
+  ctx.stroke();
+ }
+
+ if(u.type==="G"){
+  ctx.fillStyle="#ffe285";
+  ctx.font="12px Arial";
+  ctx.fillText("★",-7,7);
+ }
+ if(u.type==="R"){
+  ctx.beginPath();
+  ctx.moveTo(-7,-5);ctx.lineTo(-7,10);ctx.stroke();
+ }
+ if(u.type==="M"||u.type==="T"){
+  for(let i=0;i<3;i++){
+   ctx.beginPath();
+   ctx.arc(-17+i*9,13,2.5,0,Math.PI*2);
+   ctx.stroke();
+   if(moving){
+    const a=performance.now()*.02;
+    ctx.beginPath();
+    ctx.moveTo(-17+i*9,13);
+    ctx.lineTo(-17+i*9+Math.cos(a)*2.5,13+Math.sin(a)*2.5);
+    ctx.stroke();
+   }
+  }
+ }
+
+ ctx.font="bold 17px Arial";
+ ctx.fillStyle="#fff5dd";
+ ctx.fillText(u.hp,17,8);
+
+ ctx.fillStyle="#201b18";
+ ctx.fillRect(-25,16,50,3);
+ ctx.fillStyle=u.hp/u.max>.5?"#beda91":"#f4ba55";
+ ctx.fillRect(-25,16,50*u.hp/u.max,3);
+
+ ctx.restore();
+}
+
+function slotOffset(index,count){
+ if(count<=1)return {x:0,y:0,s:1};
+ if(count===2)return {x:0,y:index===0?-20:20,s:.79};
+ const cols=count<=4?2:3;
+ const rows=Math.ceil(count/cols);
+ return {
+  x:(index%cols-(cols-1)/2)*(94/cols),
+  y:(Math.floor(index/cols)-(rows-1)/2)*(83/rows),
+  s:Math.min(.69,1.4/cols,1.7/rows)
+ };
+}
+
+function orderedSlots(){
+ const cells=new Map();
+ for(const u of living()){
+  if(u.side&&!visible(u))continue;
+  const k=key(u.x,u.y);
+  if(!cells.has(k))cells.set(k,[]);
+  cells.get(k).push(u);
+ }
+ const slots=[];
+ for(const list of cells.values()){
+  list.forEach((u,i)=>{
+   const p=center(u.x,u.y);
+   const off=slotOffset(i,list.length);
+   slots.push({u,x:p.x+off.x,y:p.y+off.y,s:off.s});
+  });
+ }
+ return slots;
+}
+
+function getUnitAt(p){
+ let candidates=orderedSlots().filter(s=>
+  !s.u.side&&Math.abs(p.px-s.x)<34*s.s&&Math.abs(p.py-s.y)<26*s.s
+ );
+ return candidates.length?candidates[0].u:null;
+}
+
+function draw(time){
+ const dt=Math.min(40,time-lastTime||16);
+ lastTime=time;
+ ctx.drawImage(background,0,0);
+
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  if(!visible({x,y})){
+   ctx.fillStyle="#18232c50";
+   ctx.fillRect(x*S,y*S,S,S);
+  }
+ }
+
+ for(const o of objectives)drawObjective(o,time);
+
+ if(recon){
+  ctx.save();
+  ctx.strokeStyle="#d6e7ca";
+  ctx.setLineDash([7,6]);
+  ctx.lineWidth=2;
+  ctx.strokeRect((recon.x-1)*S+3,(recon.y-1)*S+3,324,324);
+  ctx.restore();
+ }
+
+ if(phase==="planning"&&selected&&!reconMode){
+  for(const p of reachable(selected)){
+   ctx.fillStyle="#f3df812a";
+   ctx.fillRect(p.x*S+3,p.y*S+3,104,104);
+   ctx.strokeStyle="#f4de8877";
+   ctx.lineWidth=1.5;
+   ctx.strokeRect(p.x*S+3,p.y*S+3,104,104);
+  }
+ }
+
+ if(hover&&phase==="planning"){
+  ctx.lineWidth=2;
+  if(reconMode){
+   ctx.fillStyle="#d0ecff33";
+   ctx.fillRect((hover.x-1)*S,(hover.y-1)*S,330,330);
+   ctx.strokeStyle="#e2f5ff";
+   ctx.strokeRect((hover.x-1)*S,(hover.y-1)*S,330,330);
+  }else{
+   ctx.strokeStyle="#eee3b589";
+   ctx.strokeRect(hover.x*S+4,hover.y*S+4,102,102);
+  }
+ }
+
+ if(phase==="planning"){
+  orders.forEach((p,id)=>{
+   const u=byId(id);
+   if(u)arrow(center(u.x,u.y),center(p.x,p.y),"#ffe08c",true);
+  });
+ }
+
+ for(const tr of tracks){
+  ctx.save();
+  ctx.globalAlpha=tr.life;
+  arrow(tr.a,tr.b,tr.side?"#354e67":"#8a3427");
+  ctx.restore();
+  tr.life-=dt/2000;
+ }
+ tracks=tracks.filter(t=>t.life>0);
+
+ for(const [id,m] of intel){
+  const u=byId(id);
+  if(u&&u.hp>0&&visible(u))continue;
+  if(visible(m))continue;
+  const p=center(m.x,m.y);
+  token(m,p.x,p.y,{ghost:true});
+ }
+
+ if(animation&&animation.kind==="move"){
+  const k=Math.min(1,(time-animation.start)/animation.duration);
+  const ease=k*k*(3-2*k);
+
+  for(const m of animation.list){
+   const x=m.a.x+(m.b.x-m.a.x)*ease;
+   const y=m.a.y+(m.b.y-m.a.y)*ease;
+   if(m.u.side&&!m.revealed)continue;
+   const bob=m.moving?Math.sin(time*.025)*2:0;
+   token(m.u,x,y+bob,{moving:m.moving,scale:m.s});
+   if(m.moving&&Math.random()<.22){
+    particles.push({
+     x:x-18,y:y+13,
+     vx:(Math.random()-.5)*.4,vy:-.25,
+     life:1,r:4+Math.random()*6,color:"#b2a787"
+    });
+   }
+  }
+ }else{
+  for(const s of orderedSlots()){
+   if(drag&&drag.active&&s.u.id===drag.u.id)continue;
+   token(s.u,s.x,s.y,{
+    chosen:selected&&selected.id===s.u.id,
+    scale:s.s
+   });
+  }
+ }
+
+ if(drag&&drag.active&&phase==="planning"){
+  arrow(center(drag.u.x,drag.u.y),{x:drag.px,y:drag.py},"#f9e5a3",true);
+  token(drag.u,drag.px,drag.py,{chosen:true});
+ }
+
+ for(const s of smoke){
+  s.life-=dt/3300;
+  s.y-=dt*.012;
+  s.x+=Math.sin(time*.002+s.seed)*.18;
+  s.r+=dt*.004;
+  ctx.fillStyle=`rgba(44,43,39,${Math.max(0,s.life*.45)})`;
+  ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();
+ }
+ smoke=smoke.filter(s=>s.life>0);
+
+ for(const p of particles){
+  p.x+=p.vx*dt/16;p.y+=p.vy*dt/16;
+  p.life-=dt/650;
+  ctx.globalAlpha=Math.max(0,p.life);
+  ctx.fillStyle=p.color;
+  ctx.beginPath();ctx.arc(p.x,p.y,p.r*Math.max(.1,p.life),0,Math.PI*2);
+  ctx.fill();
+ }
+ ctx.globalAlpha=1;
+ particles=particles.filter(p=>p.life>0);
+
+ for(const t of texts){
+  t.life-=dt/1450;t.y-=dt*.025;
+  ctx.globalAlpha=Math.min(1,Math.max(0,t.life*2));
+  ctx.font="bold 20px Arial";
+  ctx.textAlign="center";
+  ctx.lineWidth=4;ctx.strokeStyle="#141613";
+  ctx.strokeText(t.text,t.x,t.y);
+  ctx.fillStyle=t.color;ctx.fillText(t.text,t.x,t.y);
+ }
+ ctx.globalAlpha=1;
+ texts=texts.filter(t=>t.life>0);
+
+ requestAnimationFrame(draw);
+}
+
+function floatText(x,y,text,color="#ffe5a1"){
+ texts.push({x,y,text,color,life:1});
+}
+
+function explode(x,y,big=false){
+ const count=big?55:24;
+ for(let i=0;i<count;i++){
+  const a=Math.random()*Math.PI*2;
+  const speed=Math.random()*(big?5:3);
+  particles.push({
+   x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,
+   life:.6+Math.random()*.5,r:3+Math.random()*(big?11:6),
+   color:["#ffde77","#e88a32","#ad4325","#302c25"][i%4]
+  });
+ }
+ for(let i=0;i<(big?12:4);i++){
+  smoke.push({
+   x:x+Math.random()*30-15,
+   y:y+Math.random()*15,
+   life:1,r:6+Math.random()*14,seed:Math.random()*10
+  });
+ }
+}
+
+function pointer(e){
+ const r=canvas.getBoundingClientRect();
+ const px=(e.clientX-r.left)*canvas.width/r.width;
+ const py=(e.clientY-r.top)*canvas.height/r.height;
+ return {px,py,x:Math.floor(px/S),y:Math.floor(py/S)};
+}
+
+function issueOrder(u,p){
+ if(!inside(p.x,p.y))return;
+ if(dist(u,p)>types[u.type].move){
+  $("hint").textContent="Дивизия не может пройти такое расстояние за один ход.";
+  return;
+ }
+ if(same(u,p)){
+  orders.delete(u.id);
+ }else{
+  orders.set(u.id,{x:p.x,y:p.y});
+ }
+ $("hint").textContent="Приказ принят. "+orders.size+
+  " дивизий получили приказ о перемещении.";
+ updateUI();
+}
+
+canvas.addEventListener("pointerdown",e=>{
+ if(phase!=="planning")return;
+ const p=pointer(e);
+ if(!inside(p.x,p.y))return;
+ canvas.setPointerCapture(e.pointerId);
+
+ if(reconMode){
+  recon={x:p.x,y:p.y};
+  reconUsed=true;
+  reconMode=false;
+  refreshIntel();
+  const n=hostile().filter(u=>dist(u,recon)<=1).length;
+  addLog("Разведка: обнаружено дивизий противника — "+n+".","#a8c9da");
+  $("hint").textContent="Район разведан. Обнаружено вражеских дивизий: "+n+".";
+  updateUI();
+  return;
+ }
+
+ const u=getUnitAt(p);
+ if(u){
+  selected=u;
+  drag={u,px:p.px,py:p.py,startX:p.px,startY:p.py,active:false};
+ }else if(selected){
+  issueOrder(selected,p);
+ }
+ updateUI();
+});
+
+canvas.addEventListener("pointermove",e=>{
+ const p=pointer(e);
+ hover=inside(p.x,p.y)?p:null;
+
+ if(drag){
+  drag.px=p.px;drag.py=p.py;
+  if(Math.hypot(p.px-drag.startX,p.py-drag.startY)>7){
+   drag.active=true;
+  }
+ }
+ if(hover&&phase==="planning"&&!drag&&!reconMode){
+  const t=terrain[ground(p.x,p.y)];
+  $("hint").textContent=
+   String.fromCharCode(65+p.x)+(p.y+1)+" • "+t.name+
+   " • Бонус обороны: "+Math.round(t.bonus*100)+"%"+
+   (visible(p)?" • В пределах наблюдения":" • Туман войны");
+ }
+});
+
+canvas.addEventListener("pointerup",e=>{
+ if(drag&&drag.active&&phase==="planning"){
+  issueOrder(drag.u,pointer(e));
+ }
+ drag=null;
+});
+canvas.addEventListener("pointercancel",()=>drag=null);
+canvas.addEventListener("pointerleave",()=>hover=null);
+canvas.addEventListener("contextmenu",e=>{
+ e.preventDefault();
+ if(phase!=="planning")return;
+ if(selected)orders.delete(selected.id);
+ selected=null;drag=null;reconMode=false;
+ updateUI();
+});
+
+$("scout").onclick=()=>{
+ if(reconUsed||phase!=="planning")return;
+ reconMode=!reconMode;
+ $("hint").textContent=reconMode
+  ?"Выберите район разведки. Будет обследован квадрат 3 × 3."
+  :"Режим разведки отменён.";
+ updateUI();
+};
+
+$("cancel").onclick=()=>{
+ orders.clear();drag=null;selected=null;
+ $("hint").textContent="Все приказы отменены. Дивизии остаются на позициях.";
+ updateUI();
+};
+
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+
+function battlePower(group,position,origins){
+ return group.reduce((sum,u)=>{
+  let power=u.hp;
+  const t=ground(position.x,position.y);
+  if(same(origins.get(u.id),position)){
+   power*=1+terrain[t].bonus;
+  }
+  if(u.type==="T"){
+   power*=t==="."?1.25:t==="F"?.72:t==="C"?.8:1;
+  }
+  if(u.type==="G")power*=1.1;
+  return sum+power;
+ },0);
+}
+
+function applyDamage(group,amount){
+ const ordered=[...group].sort(()=>Math.random()-.5);
+ for(let i=0;i<amount;i++){
+  const alive=ordered.filter(u=>u.hp>0);
+  if(!alive.length)break;
+  alive[i%alive.length].hp--;
+ }
+}
+
+function retreat(u,origin,blocked){
+ const possible=[];
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  const p={x,y};
+  if(dist(u,p)>1)continue;
+  if(same(u,p))continue;
+  if(blocked.has(key(x,y)))continue;
+  if(living().some(v=>v.side!==u.side&&same(v,p)))continue;
+  let score=dist(origin,p)*3+(u.side?-x:x);
+  possible.push({x,y,score});
+ }
+ possible.sort((a,b)=>a.score-b.score);
+ if(possible.length){
+  u.x=possible[0].x;u.y=possible[0].y;
+ }else u.hp=0;
+}
+
+async function resolveTurn(){
+ if(phase!=="planning")return;
+ phase="moving";
+ selected=null;drag=null;reconMode=false;
+ updateUI();
+
+ const origins=new Map();
+ const destinations=new Map();
+ const startVisible=new Set(
+  hostile().filter(visible).map(u=>u.id)
+ );
+
+ for(const u of living()){
+  origins.set(u.id,{x:u.x,y:u.y});
+  const command=u.side
+   ?enemyOrders.find(o=>o.id===u.id)
+   :orders.get(u.id);
+  destinations.set(u.id,command
+   ?{x:command.x,y:command.y}
+   :{x:u.x,y:u.y});
+ }
+
+ // Встречное движение между двумя клетками приводит к бою.
+ const fixed=new Set();
+ for(const a of friendly())for(const b of hostile()){
+  if(fixed.has(a.id)||fixed.has(b.id))continue;
+  const da=destinations.get(a.id),db=destinations.get(b.id);
+  if(same(da,b)&&same(db,a)){
+   const meet=Math.random()<.5?origins.get(a.id):origins.get(b.id);
+   destinations.set(a.id,{...meet});
+   destinations.set(b.id,{...meet});
+   fixed.add(a.id);fixed.add(b.id);
+  }
+ }
+
+ const endVision=p=>
+  (recon&&dist(p,recon)<=1)||
+  friendly().some(u=>dist(destinations.get(u.id),p)<=types[u.type].sight);
+
+ const moves=living().map(u=>{
+  const a=center(u.x,u.y);
+  const d=destinations.get(u.id),b=center(d.x,d.y);
+  const moving=!same(u,d);
+  const revealed=!u.side||startVisible.has(u.id)||endVision(d);
+  if(moving&&revealed){
+   tracks.push({a,b,side:u.side,life:.85});
+  }
+  return {u,a,b,moving,revealed,s:1};
+ });
+
+ animation={kind:"move",start:performance.now(),duration:1100,list:moves};
+ $("hint").textContent="Дивизии обеих сторон одновременно исполняют приказы…";
+ await wait(1150);
+
+ for(const u of living()){
+  const d=destinations.get(u.id);
+  u.x=d.x;u.y=d.y;
+ }
+ animation=null;
+ refreshIntel();
+
+ const cells=new Map();
+ for(const u of living()){
+  const k=key(u.x,u.y);
+  if(!cells.has(k))cells.set(k,[]);
+  cells.get(k).push(u);
+ }
+
+ phase="combat";
+ updateUI();
+ const battles=[];
+
+ for(const [k,group] of cells){
+  const a=group.filter(u=>!u.side);
+  const b=group.filter(u=>u.side);
+  if(!a.length||!b.length)continue;
+  const pos={x:a[0].x,y:a[0].y};
+  const p=center(pos.x,pos.y);
+
+  battles.push({a,b,pos,p});
+  explode(p.x,p.y);
+  floatText(p.x,p.y-35,"БОЙ!","#ffdd83");
+ }
+
+ if(battles.length){
+  $("hint").textContent="Боевые столкновения: "+battles.length+".";
+  await wait(630);
+ }
+
+ const retreating=[];
+ const blockedBySide=[new Set(),new Set()];
+
+ for(const battle of battles){
+  const {a,b,pos,p}=battle;
+  const ap=battlePower(a,pos,origins)*(.9+Math.random()*.2);
+  const bp=battlePower(b,pos,origins)*(.9+Math.random()*.2);
+  const playerWins=ap>=bp;
+
+  const winners=playerWins?a:b;
+  const losers=playerWins?b:a;
+  const strong=Math.max(ap,bp),weak=Math.min(ap,bp);
+
+  const lossW=Math.max(1,Math.round(weak*.19));
+  const lossL=Math.max(3,Math.round(strong*.40));
+
+  applyDamage(winners,lossW);
+  applyDamage(losers,lossL);
+
+  for(const u of losers){
+   if(u.hp>0)retreating.push(u);
+  }
+  if(winners.some(u=>u.hp>0)){
+   blockedBySide[losers[0].side].add(key(pos.x,pos.y));
+  }
+
+  const place=objectives.find(o=>same(o,pos));
+  const name=place?place.name:String.fromCharCode(65+pos.x)+(pos.y+1);
+  addLog(name+": "+(playerWins?"противник отступает.":"наши войска отступают."),
+   playerWins?"#a7cf8a":"#e3967e");
+
+  explode(p.x,p.y);
+  floatText(p.x,p.y-20,playerWins?"УСПЕХ":"ОТХОД",
+   playerWins?"#cef0a0":"#ff9b82");
+ }
+
+ for(const u of retreating){
+  retreat(u,origins.get(u.id),blockedBySide[u.side]);
+ }
+
+ for(const u of units.filter(u=>u.hp<=0)){
+  const p=center(u.x,u.y);
+  explode(p.x,p.y,true);
+  floatText(p.x,p.y+20,"УНИЧТОЖЕНА","#ffb28c");
+  if(u.side){
+   theirLosses++;
+   intel.delete(u.id);
+   addLog("Уничтожена вражеская дивизия.","#bdde9b");
+  }else{
+   ourLosses++;
+   addLog("Потеряна "+u.number+"-я дивизия.","#ff9a83");
+  }
+ }
+
+ units=living();
+ refreshIntel();
+ if(battles.length)await wait(1100);
+
+ for(const o of objectives){
+  const occupant=living().find(u=>same(u,o));
+  if(occupant&&occupant.side!==o.owner){
+   o.owner=occupant.side;
+   const p=center(o.x,o.y);
+   floatText(p.x,p.y-25,
+    o.owner?"ПОЗИЦИЯ ПОТЕРЯНА":"ПОЗИЦИЯ ЗАНЯТА",
+    o.owner?"#ffae90":"#e1f1a3");
+   addLog(o.name+(o.owner?": позиция потеряна.":": позиция возвращена."),
+    o.owner?"#f29c86":"#b3d995");
+  }
+ }
+ updateUI();
+ await wait(650);
+
+ const held=objectives.filter(o=>!o.owner).length;
+
+ if(friendly().length===0){
+  finish(false,"Все наши дивизии уничтожены.");
+ }else if(hostile().length===0){
+  finish(true,"Все вражеские дивизии разгромлены.");
+ }else if(turn>=L.turns){
+  finish(held>=2,"К концу операции удержано позиций: "+held+" из 3.");
+ }else{
+  turn++;
+  startTurn();
+ }
+}
+
+function finish(win,reason){
+ phase="finished";
+ updateUI();
+
+ $("resultTitle").textContent=win?"ПОБЕДА":"ПОРАЖЕНИЕ";
+ $("resultTitle").style.color=win?"#dac17f":"#e68f7d";
+ $("resultText").innerHTML=
+  reason+"<br><br>Потеряно своих дивизий: "+ourLosses+
+  "<br>Уничтожено вражеских дивизий: "+theirLosses+
+  "<br>Проведено ходов: "+turn;
+
+ $("next").style.display=win&&levelIndex<levels.length-1?"inline-block":"none";
+ if(win&&levelIndex===levels.length-1){
+  $("resultText").innerHTML+="<br><br><b>Все операции кампании пройдены!</b>";
+ }
+ $("overlay").style.display="flex";
+}
+
+$("end").onclick=resolveTurn;
+$("restart").onclick=()=>loadLevel(levelIndex);
+$("again").onclick=()=>loadLevel(levelIndex);
+$("next").onclick=()=>loadLevel(levelIndex+1);
+$("levelSelect").onchange=e=>loadLevel(Number(e.target.value));
+
+document.addEventListener("keydown",e=>{
+ if(phase!=="planning")return;
+ if(e.target.tagName==="SELECT")return;
+ if(e.key==="Enter"&&!e.repeat)resolveTurn();
+ if(e.key==="Escape"){
+  selected=null;drag=null;reconMode=false;updateUI();
+ }
+});
+
+loadLevel(0);
+requestAnimationFrame(draw);
+</script>
 </body>
 </html>
