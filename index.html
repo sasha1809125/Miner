@@ -3,75 +3,82 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Линия фронта — 1944 | v0.3</title>
+<title>Линия фронта — 1944 | Люди и сталь</title>
 <style>
 *{box-sizing:border-box}
 :root{
- --bg:#111714;
- --panel:#222d26;
- --line:#465348;
- --gold:#dbc288;
- --text:#e6e3d4;
- --muted:#a1ad9e;
+ --bg:#121814;
+ --panel:#242f27;
+ --gold:#dfc588;
+ --muted:#a4af9e;
+ --border:#49594a;
+ --text:#e8e5d8;
 }
 body{
  margin:0;
- background:radial-gradient(ellipse at top,#303e33,#121814 75%);
+ background:radial-gradient(ellipse at top,#354336,#111713 75%);
  color:var(--text);
  font-family:Arial,sans-serif;
  min-height:100vh;
 }
 header{
+ padding:17px 24px;
+ background:#161e19;
+ border-bottom:1px solid #56644f;
  display:flex;
- align-items:center;
  justify-content:space-between;
- padding:18px 25px;
- gap:15px;
+ align-items:center;
  flex-wrap:wrap;
- background:#151d18;
- border-bottom:1px solid #53604c;
+ gap:12px;
 }
 .logo{
  font-family:Georgia,serif;
- font-size:26px;
  font-weight:bold;
  color:var(--gold);
+ font-size:26px;
  letter-spacing:4px;
 }
-.sub{
- color:#91a08e;
+.subtitle{
+ color:#8fa08c;
  font-size:10px;
  letter-spacing:3px;
  margin-top:6px;
 }
 button,select{
- background:#364839;
- color:#e9e5d6;
- border:1px solid #64765b;
+ background:#364a39;
+ color:#eee9d8;
+ border:1px solid #65765d;
  border-radius:4px;
  padding:11px 13px;
- font-size:13px;
  cursor:pointer;
+ font-size:12px;
  font-weight:bold;
  transition:.15s;
+ max-width:100%;
 }
 button:hover:not(:disabled){
- background:#50694d;
+ background:#526b4e;
  transform:translateY(-1px);
 }
 button:disabled,select:disabled{
- opacity:.4;
+ opacity:.38;
  cursor:default;
 }
 button.active{
- background:#866730;
- border-color:#e4c480;
+ background:#88672e;
+ border-color:#ebc77d;
 }
-select{max-width:100%}
 main{
- max-width:1480px;
+ max-width:1550px;
  margin:auto;
- padding:18px;
+ padding:17px;
+}
+.panel{
+ background:var(--panel);
+ border:1px solid var(--border);
+ padding:14px;
+ border-radius:5px;
+ margin-bottom:11px;
 }
 .flex{
  display:flex;
@@ -80,48 +87,41 @@ main{
  flex-wrap:wrap;
 }
 .between{justify-content:space-between}
-.panel{
- background:#222d26;
- border:1px solid var(--line);
- border-radius:5px;
- padding:14px;
- margin-bottom:12px;
-}
 .label{
  color:var(--gold);
  font-size:11px;
  font-weight:bold;
- letter-spacing:2px;
  text-transform:uppercase;
- margin-bottom:12px;
+ letter-spacing:2px;
+ margin-bottom:11px;
 }
-h1,h2{
- font-family:Georgia,serif;
- font-weight:normal;
- color:#ead8ac;
-}
-h1{font-size:25px;margin:0 0 6px}
-h2{font-size:29px}
 .small{
  color:var(--muted);
  font-size:12px;
  line-height:1.6;
 }
+h1,h2,h3{
+ font-family:Georgia,serif;
+ color:#ead8aa;
+ font-weight:normal;
+}
+h1{font-size:25px;margin:0 0 5px}
+h2{font-size:28px}
 .layout{
  display:grid;
- grid-template-columns:minmax(0,1fr) 290px;
+ grid-template-columns:minmax(0,1fr) 298px;
  gap:15px;
 }
 .frame{
+ background:#454635;
+ border:1px solid #9d8a5c;
  padding:7px;
- background:#464638;
- border:1px solid #99885c;
  border-radius:5px;
- box-shadow:0 15px 40px #0007;
+ box-shadow:0 15px 45px #0007;
 }
 canvas{
- display:block;
  width:100%;
+ display:block;
  height:auto;
  touch-action:none;
  cursor:crosshair;
@@ -129,40 +129,41 @@ canvas{
 .row{
  display:flex;
  justify-content:space-between;
- gap:10px;
- margin:8px 0;
- font-size:13px;
  align-items:center;
+ gap:8px;
+ font-size:13px;
+ margin:8px 0;
 }
+.gold{color:#ebcd88}
+.green{color:#b4d99d}
+.red{color:#f1a08a}
 .turn{
- font-size:27px;
- color:#f0dfb9;
  font-family:Georgia,serif;
+ font-size:26px;
  margin-bottom:8px;
+ color:#f2dfb2;
 }
-.green{color:#b1d69d}
-.red{color:#f0a28f}
-.gold{color:#e5c68b}
 .controls{
  display:grid;
+ grid-template-columns:1fr 1fr;
  gap:7px;
 }
+.controls button{padding:11px 5px}
 #end{
- padding:17px;
+ grid-column:1/-1;
  background:#873d30;
- border-color:#b96a54;
+ border-color:#ba6b55;
+ padding:16px;
  letter-spacing:1px;
 }
-#end:hover:not(:disabled){background:#ac4b38}
-#bomb{background:#405569}
-#bomb.active{background:#93713c}
+#end:hover:not(:disabled){background:#af4c39}
 #status{
  font-size:12px;
  line-height:1.5;
  padding:10px;
- background:#162219;
- color:#b7d3a4;
- border-left:3px solid #799965;
+ background:#162319;
+ border-left:3px solid #829e69;
+ color:#bad6a9;
  margin:10px 0;
 }
 #info{
@@ -170,147 +171,158 @@ canvas{
  line-height:1.65;
  min-height:115px;
 }
+.bar{
+ height:6px;
+ border-radius:3px;
+ overflow:hidden;
+ background:#111a14;
+ margin:4px 0 8px;
+}
+.bar div{height:100%}
 #log{
- height:170px;
+ height:165px;
  overflow:auto;
  font-size:12px;
  line-height:1.5;
- scrollbar-color:#5a6b56 #18221a;
+ scrollbar-color:#60735a #182119;
 }
 .event{
  padding:6px 0;
  border-bottom:1px solid #ffffff10;
 }
 #hint{
- padding:13px;
- background:#1a231d;
- border:1px solid #405041;
- border-radius:4px;
+ background:#1b251e;
+ padding:12px;
  font-size:13px;
+ border:1px solid #435343;
+ border-radius:4px;
  line-height:1.6;
- min-height:47px;
+ min-height:46px;
 }
 .legend{
  display:flex;
  flex-wrap:wrap;
  gap:14px;
+ color:#bcc5b5;
  font-size:11px;
  padding:12px 2px;
- color:#c3c8bc;
 }
 .dot{
- display:inline-block;
  width:12px;
  height:10px;
+ display:inline-block;
  border-radius:2px;
  margin-right:4px;
 }
 .tools{
  display:flex;
  gap:7px;
- margin-top:12px;
+ margin-top:11px;
  flex-wrap:wrap;
 }
-.tools button{flex:1;white-space:nowrap}
-.bar{
- height:7px;
- border-radius:4px;
- overflow:hidden;
- background:#111a14;
- margin:5px 0 9px;
-}
-.bar div{height:100%}
+.tools button{flex:1}
 .track{
  display:flex;
  gap:4px;
- margin:12px 0 6px;
+ margin:12px 0 7px;
 }
 .track div{
  flex:1;
- text-align:center;
- border:1px solid #69705e;
- padding:8px 0;
+ border:1px solid #68715e;
  background:#694039;
  font-size:11px;
+ padding:8px 0;
+ text-align:center;
 }
-.track .enemy{background:#3b5264}
+.track .enemy{background:#3c5365}
 .track .current{
- background:#9a773c;
- color:#fff1c4;
- border-color:#f3d58f;
- box-shadow:0 0 10px #dcc16a44;
+ background:#a27f41;
+ color:#fff2c7;
+ border-color:#f7d588;
+ box-shadow:0 0 8px #e3c67644;
 }
 .overlay{
  position:fixed;
  inset:0;
- background:#070d0ae6;
+ background:#070d0be6;
  display:none;
  align-items:center;
  justify-content:center;
- z-index:99;
+ z-index:100;
  padding:15px;
 }
 .modal{
- background:#253229;
- border:1px solid #b99b5d;
- max-width:590px;
- width:100%;
- max-height:92vh;
+ width:600px;
+ max-width:100%;
+ max-height:91vh;
  overflow:auto;
  padding:25px;
- border-radius:5px;
+ background:#27352b;
+ border:1px solid #b79b60;
  box-shadow:0 30px 90px #000;
+ border-radius:5px;
  line-height:1.6;
 }
 .guideRow{
  display:flex;
+ gap:14px;
  align-items:center;
- gap:15px;
- padding:10px 0;
+ padding:11px 0;
  border-bottom:1px solid #4c5c4b;
 }
 .guideRow canvas{
- width:90px;
- height:65px;
+ width:86px;
+ height:64px;
  flex-shrink:0;
  cursor:default;
 }
 hr{
  border:0;
- border-top:1px solid #50604e;
- margin:16px 0;
+ border-top:1px solid #53634e;
+ margin:17px 0;
 }
-@media(max-width:950px){
+.missionCard{
+ background:#1b261e;
+ border:1px solid #526149;
+ padding:11px;
+ margin-bottom:12px;
+ border-radius:4px;
+ font-size:13px;
+ line-height:1.6;
+}
+@media(max-width:1000px){
  .layout{grid-template-columns:1fr}
  aside{
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:10px;
+  gap:9px;
  }
  main{padding:10px}
  .panel{margin-bottom:8px}
  .frame{padding:4px}
 }
-@media(max-width:550px){
+@media(max-width:570px){
  aside{grid-template-columns:1fr}
- .logo{font-size:19px;letter-spacing:2px}
  header{padding:13px}
- h1{font-size:21px}
- button,select{font-size:12px;padding:10px}
- .tools button{white-space:normal}
+ .logo{font-size:19px;letter-spacing:2px}
+ h1{font-size:20px}
+ .track{gap:2px}
+ .track div{font-size:9px;padding:6px 0}
+ button,select{font-size:11px;padding:10px}
 }
 </style>
 </head>
-<body>
 
+<body>
 <header>
  <div>
   <div class="logo">★ ЛИНИЯ ФРОНТА</div>
-  <div class="sub">1944 • СТАЛЬНОЕ КОЛЬЦО • v0.3</div>
+  <div class="subtitle">1944 • ЛЮДИ И СТАЛЬ • v0.4</div>
  </div>
  <div class="flex">
   <select id="level"></select>
   <button id="restart">↻ Заново</button>
+  <button id="sound">🔊 Звук</button>
  </div>
 </header>
 
@@ -322,12 +334,12 @@ hr{
     <button id="continue">▶ Продолжить</button>
     <button id="single">Отдельное сражение</button>
    </div>
-   <span class="small" id="campaignStats"></span>
+   <div class="small" id="campaignStats"></div>
   </div>
-  <div id="campaignTrack"></div>
+  <div id="track"></div>
  </div>
 
- <div class="flex between" style="margin:12px 0">
+ <div class="flex between" style="margin:13px 0">
   <div>
    <h1 id="title"></h1>
    <div class="small" id="brief"></div>
@@ -335,18 +347,20 @@ hr{
   <div class="small" id="phase"></div>
  </div>
 
+ <div class="missionCard" id="mission"></div>
+
  <div class="layout">
   <section>
    <div class="frame">
-    <canvas id="map" width="1100" height="770"></canvas>
+    <canvas id="map" width="1200" height="800"></canvas>
    </div>
 
    <div class="legend">
-    <span><i class="dot" style="background:#a53b30"></i>Наши войска</span>
-    <span><i class="dot" style="background:#405a71"></i>Противник</span>
-    <span><i class="dot" style="background:#73776d"></i>Старые данные</span>
-    <span><i class="dot" style="background:#e8c96e"></i>Ключевая позиция</span>
-    <span><i class="dot" style="background:#df8a35"></i>Окружение</span>
+    <span><i class="dot" style="background:#aa4031"></i>Наши войска</span>
+    <span><i class="dot" style="background:#405c73"></i>Противник</span>
+    <span><i class="dot" style="background:#777b71"></i>Последние данные</span>
+    <span><i class="dot" style="background:#e6c373"></i>Ключевая позиция</span>
+    <span><i class="dot" style="background:#db873e"></i>Нет снабжения</span>
    </div>
 
    <div id="hint"></div>
@@ -356,6 +370,7 @@ hr{
     <button id="wire">☎ Кабели: ВКЛ</button>
     <button id="supply">🍞 Снабжение</button>
     <button id="front">⚑ Фронт: ВКЛ</button>
+    <button id="roster">★ Состав армии</button>
    </div>
   </section>
 
@@ -367,39 +382,38 @@ hr{
     <div id="status"></div>
 
     <div class="controls">
-     <button id="scout">✈ Воздушная разведка</button>
+     <button id="scout">✈ Разведка</button>
      <button id="bomb">✈ Бомбардировка</button>
-     <button id="radio">📻 Аварийная связь</button>
-     <button id="cancel">× Отменить приказы</button>
+     <button id="fire">◉ Обстрел</button>
+     <button id="radio">📻 Радио</button>
+     <button id="cancel">× Приказы</button>
+     <button id="deselect">Снять выбор</button>
      <button id="end">ЗАВЕРШИТЬ ХОД →</button>
     </div>
    </div>
 
    <div class="panel">
-    <div class="label">Выбранная дивизия</div>
-    <div id="info"></div>
+    <div class="label">Выбранное соединение</div>
+    <div id="info">Выберите дивизию на карте.</div>
    </div>
 
    <div class="panel">
-    <div class="label">Журнал штаба</div>
+    <div class="label">Донесения штаба</div>
     <div id="log"></div>
    </div>
   </aside>
  </div>
 </main>
 
-<div class="overlay" id="guideOverlay">
+<div id="dialog" class="overlay">
  <div class="modal">
-  <div class="label">Памятка командующего</div>
-  <h2>Справочник войск</h2>
-  <div id="guideContent"></div>
-  <button id="closeGuide" style="width:100%;margin-top:15px">
-   Закрыть справочник
-  </button>
+  <h2 id="dialogTitle"></h2>
+  <div id="dialogContent"></div>
+  <button id="close" style="width:100%;margin-top:16px">Закрыть</button>
  </div>
 </div>
 
-<div class="overlay" id="result">
+<div id="result" class="overlay">
  <div class="modal" style="text-align:center">
   <div class="label">Сводка командования</div>
   <h2 id="resultTitle"></h2>
@@ -415,19 +429,60 @@ hr{
 <script>
 "use strict";
 
+/* ==========================================
+   ЛИНИЯ ФРОНТА — 1944
+   v0.4 — ЛЮДИ И СТАЛЬ
+========================================== */
+
 const $=id=>document.getElementById(id);
 const canvas=$("map");
 const ctx=canvas.getContext("2d");
 
-const W=10,H=7,S=110;
-const HQ={x:0,y:3};
+const W=12,H=8,S=100;
+const HQ={x:0,y:4};
+const SAVE="frontline1944_v04";
 
 const TYPES={
- I:{name:"Стрелковая",hp:8,move:1,sight:1},
- T:{name:"Танковая",hp:12,move:2,sight:1},
- M:{name:"Моторизованная",hp:9,move:2,sight:1},
- G:{name:"Гвардейская",hp:11,move:1,sight:1},
- R:{name:"Разведывательная",hp:6,move:3,sight:2}
+ I:{
+  name:"Стрелковая дивизия",
+  hp:10,men:10000,move:1,sight:1,
+  desc:"Универсальное соединение."
+ },
+ T:{
+  name:"Танковая дивизия",
+  hp:13,men:8000,move:2,sight:1,
+  desc:"Высокая эффективность на открытой местности."
+ },
+ M:{
+  name:"Моторизованная дивизия",
+  hp:10,men:9000,move:2,sight:1,
+  desc:"Подвижное соединение для переброски."
+ },
+ G:{
+  name:"Гвардейская дивизия",
+  hp:12,men:11000,move:1,sight:1,
+  desc:"Высокая стойкость и боеспособность."
+ },
+ R:{
+  name:"Разведывательная группа",
+  hp:6,men:3500,move:3,sight:2,
+  desc:"Увеличенный обзор и дальность движения."
+ },
+ A:{
+  name:"Артиллерийская группа",
+  hp:6,men:4500,move:1,sight:1,range:3,
+  desc:"Обстрел выбранной клетки на расстоянии до 3 клеток."
+ },
+ J:{
+  name:"Горнострелковая дивизия",
+  hp:10,men:8500,move:2,sight:1,
+  desc:"Способна перемещаться через горы."
+ },
+ N:{
+  name:"Военная флотилия",
+  hp:11,men:1800,move:3,sight:2,range:2,
+  desc:"Движение по воде и обстрел побережья."
+ }
 };
 
 const TERRAIN={
@@ -435,89 +490,163 @@ const TERRAIN={
  F:{name:"Лес",def:.30},
  H:{name:"Высота",def:.35},
  V:{name:"Деревня",def:.25},
- C:{name:"Город",def:.50}
+ C:{name:"Город",def:.50},
+ D:{name:"Пустыня",def:0},
+ P:{name:"Горы",def:.45},
+ W:{name:"Река",def:0},
+ O:{name:"Море",def:0},
+ B:{name:"Мост",def:.10}
 };
 
 const missions=[
- ["Последняя оборона",8,.20,"Осторожный","Застава","Рубежное","Слобода"],
- ["Ворота столицы",8,.17,"Решительный","Рощино","Каменск","Горки"],
- ["Старый укрепрайон",9,.18,"Осторожный","Выселки","Крепость","Степное"],
- ["Рубеж отступления",8,.25,"Манёвренный","Долгое","Луговое","Осиновка"],
- ["Первый рубеж",8,.17,"Сбалансированный","Дубровка","Красное","Малиновка"],
- ["Сосновый бор",9,.39,"Манёвренный","Сосновка","Лесное","Ольховка"],
- ["Стальной кулак",9,.12,"Решительный","Васильево","Заречье","Курганы"],
- ["Последний резерв",10,.22,"Сбалансированный","Берёзки","Новоград","Петровка"],
- ["Вражеский плацдарм",10,.23,"Манёвренный","Зелёное","Приволье","Речная"],
- ["Операция «Гром»",10,.19,"Осторожный","Орловка","Восточный","Липки"],
- ["Финальное наступление",11,.20,"Решительный","Райтен","Вальдштадт","Вестхоф"]
+ {
+  title:"Последняя оборона",type:"hold",land:"city",turns:9,
+  towns:[[3,1],[5,4],[3,6]],
+  names:["Застава","Северск","Слобода"]
+ },
+ {
+  title:"Ворота столицы",type:"hold",land:"forest",turns:9,
+  towns:[[4,2],[5,4],[3,6]],
+  names:["Рощино","Каменск","Горки"]
+ },
+ {
+  title:"Разорванное кольцо",type:"relief",land:"plain",turns:10,
+  towns:[[3,1],[7,4],[4,6]],
+  names:["Ольховка","Окружённый город","Степное"]
+ },
+ {
+  title:"Старый укрепрайон",type:"hold",land:"hills",turns:9,
+  towns:[[5,1],[3,3],[5,6]],
+  names:["Выселки","Крепость","Курганы"]
+ },
+ {
+  title:"Рубеж отступления",type:"hold",land:"river",turns:10,
+  towns:[[4,1],[5,4],[3,6]],
+  names:["Долгое","Береговое","Осиновка"]
+ },
+ {
+  title:"Первый рубеж",type:"hold",land:"plain",turns:9,
+  towns:[[4,1],[5,4],[3,6]],
+  names:["Дубровка","Красное","Малиновка"]
+ },
+ {
+  title:"Сосновый бор",type:"capture",land:"forest",turns:13,
+  towns:[[3,2],[7,3],[8,6]],
+  names:["Сосновка","Лесное","Ольховка"]
+ },
+ {
+  title:"Стальной кулак",type:"capture",land:"plain",turns:13,
+  towns:[[4,1],[8,4],[7,6]],
+  names:["Васильево","Заречье","Курганы"]
+ },
+ {
+  title:"Дорога жизни",type:"relief",land:"river",turns:12,
+  towns:[[3,1],[8,4],[4,6]],
+  names:["Берёзки","Новоград","Петровка"]
+ },
+ {
+  title:"Морские ворота",type:"capture",land:"coast",turns:14,
+  towns:[[3,3],[8,2],[7,6]],
+  names:["Маяк","Приморск","Речная"]
+ },
+ {
+  title:"Высота 317",type:"capture",land:"mountain",turns:15,
+  towns:[[3,1],[7,4],[9,6]],
+  names:["Ущелье","Высота 317","Перевал"]
+ },
+ {
+  title:"Песчаная буря",type:"capture",land:"desert",turns:14,
+  towns:[[4,2],[8,3],[7,6]],
+  names:["Оазис","Крепость","Колодцы"]
+ },
+ {
+  title:"Стальное кольцо",type:"blockade",land:"plain",turns:15,
+  towns:[[3,2],[8,4],[7,6]],
+  names:["Орловка","Восточный","Липки"]
+ },
+ {
+  title:"Операция «Гром»",type:"capture",land:"river",turns:16,
+  towns:[[4,1],[8,3],[9,6]],
+  names:["Вишнёвка","Райтен","Брод"]
+ },
+ {
+  title:"Последний порт",type:"blockade",land:"coast",turns:16,
+  towns:[[3,3],[8,2],[8,6]],
+  names:["Маяк","Вестхоф","Прибрежный"]
+ }
 ];
 
-const SAVE="frontline1944_v03";
-let campaign=null;
-let saved=null;
+const taskNames={
+ hold:"Оборона",
+ capture:"Захват",
+ relief:"Деблокада",
+ blockade:"Блокада"
+};
 
-try{
- const data=JSON.parse(localStorage.getItem(SAVE));
- if(data&&Number.isInteger(data.index)&&data.index>=0&&data.index<11){
-  saved=data;
- }
-}catch(e){}
+const landNames={
+ plain:"Равнины",
+ forest:"Леса",
+ hills:"Высоты",
+ city:"Городской район",
+ coast:"Побережье",
+ river:"Речная местность",
+ mountain:"Горный район",
+ desert:"Пустыня"
+};
 
-function save(){
- if(!campaign)return;
- saved={...campaign};
- try{localStorage.setItem(SAVE,JSON.stringify(saved))}
- catch(e){}
-}
-
-let level=4,mission,turn,phase,grid,owner,supplies,objectives;
-let units=[],idCounter=0;
-let orders=new Map(),enemyOrders=[];
-let selected=null,drag=null,hover=null;
-let recon=null,bombTarget=null;
-let mode="",scouted=false;
-let bombReady=1,radioReady=1,radioId=null;
-let wires=true,showSupply=false,showFront=true;
-let cables=new Map();
+let level=5,L,turn,phase="loading";
+let units=[],objectives=[],grid,owner,supplies;
+let orders=new Map(),fireOrders=new Map();
+let enemyPlan=null;
 let intel=new Map(),enemyIntel=new Map();
-let focus=1,background;
-let particles=[],texts=[],smokes=[],movement=null,plane=null;
-let losses=[0,0],lastTime=0;
-let previousOwner=null,frontChanged=0;
+let cables=new Map();
+let selected=null,drag=null,hover=null,mode="";
+let recon=null,scouted=false,bombTarget=null;
+let bombReady=1,radioReady=1,radioId=null;
+let enemyBombReady=2;
+let showFront=true,showSupply=false,wires=true;
+let background,movement=null,plane=null;
+let particles=[],texts=[],smokes=[],shells=[];
+let losses=[0,0],casualties=[0,0],streak=0;
+let idCounter=0,lastTime=0,focus=1;
+let campaign=null,saved=null;
+let soundEnabled=true,audio=null;
+let stageRoster=[];
+let commander="Сбалансированный";
 
 const key=(x,y)=>x+","+y;
 const pos=p=>({x:p.x,y:p.y});
-const cell=(x,y)=>({x,y});
-const center=p=>({x:p.x*S+55,y:p.y*S+55});
-const dist=(a,b)=>Math.max(Math.abs(a.x-b.x),Math.abs(a.y-b.y));
+const center=p=>({x:p.x*S+50,y:p.y*S+50});
 const same=(a,b)=>a.x===b.x&&a.y===b.y;
+const dist=(a,b)=>Math.max(Math.abs(a.x-b.x),Math.abs(a.y-b.y));
 const inside=(x,y)=>x>=0&&x<W&&y>=0&&y<H;
 const ground=p=>grid[p.y][p.x];
-const alive=()=>units.filter(u=>u.hp>0);
-const side=s=>alive().filter(u=>u.side===s);
+const water=p=>["W","O"].includes(ground(p));
+const living=()=>units.filter(u=>u.hp>0);
+const side=s=>living().filter(u=>u.side===s);
 const ours=()=>side(0);
 const enemy=()=>side(1);
 const unit=id=>units.find(u=>u.id===id);
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const coord=p=>String.fromCharCode(65+p.x)+(p.y+1);
-const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const number=n=>Math.round(n).toLocaleString("ru-RU");
 
-function randomSeed(seed){
+const all=[];
+
+for(let y=0;y<H;y++){
+ for(let x=0;x<W;x++)all.push({x,y});
+}
+
+function seeded(seed){
  return ()=>{
   seed=(Math.imul(seed,1664525)+1013904223)>>>0;
   return seed/4294967296;
  };
 }
 
-function cells(){
- const list=[];
- for(let y=0;y<H;y++)
-  for(let x=0;x<W;x++)list.push({x,y});
- return list;
-}
-
-function around(p,r=1){
- return cells().filter(q=>dist(p,q)<=r);
+function near(p,r=1){
+ return all.filter(q=>dist(p,q)<=r);
 }
 
 function neighbours(p){
@@ -527,55 +656,435 @@ function neighbours(p){
  ].filter(q=>inside(q.x,q.y));
 }
 
-function route(a,b){
+function line(a,b){
  const n=dist(a,b);
- if(!n)return [];
- const list=[];
+ const result=[];
+
+ if(!n)return result;
+
  for(let i=1;i<=n;i++){
-  list.push({
+  result.push({
    x:Math.round(a.x+(b.x-a.x)*i/n),
    y:Math.round(a.y+(b.y-a.y)*i/n)
   });
  }
- return list;
+
+ return result;
 }
 
-function log(text,color="#c7cebf"){
+function log(text,color="#c9d0c0"){
  const el=document.createElement("div");
  el.className="event";
  el.textContent=text;
  el.style.color=color;
  $("log").prepend(el);
- while($("log").children.length>100)$("log").lastChild.remove();
+
+ while($("log").children.length>110){
+  $("log").lastChild.remove();
+ }
 }
 
 function hint(text){
  $("hint").textContent=text;
 }
 
-function createUnit(type,x,y,s){
+/* Звуковые эффекты */
+
+function initAudio(){
+ try{
+  if(!audio){
+   const AC=window.AudioContext||window.webkitAudioContext;
+   if(AC)audio=new AC();
+  }
+  if(audio?.state==="suspended")audio.resume();
+ }catch(e){}
+}
+
+function tone(freq=320,duration=.12,volume=.04){
+ if(!soundEnabled||!audio)return;
+ try{
+  const osc=audio.createOscillator();
+  const gain=audio.createGain();
+
+  osc.type="triangle";
+  osc.frequency.value=freq;
+  gain.gain.value=volume;
+  gain.gain.exponentialRampToValueAtTime(
+   .0001,audio.currentTime+duration
+  );
+
+  osc.connect(gain);
+  gain.connect(audio.destination);
+
+  osc.start();
+  osc.stop(audio.currentTime+duration);
+ }catch(e){}
+}
+
+function boom(){
+ if(!soundEnabled||!audio)return;
+
+ try{
+  const duration=.45;
+  const b=audio.createBuffer(
+   1,Math.floor(audio.sampleRate*duration),audio.sampleRate
+  );
+
+  const data=b.getChannelData(0);
+
+  for(let i=0;i<data.length;i++){
+   data[i]=(Math.random()*2-1)*Math.pow(1-i/data.length,3);
+  }
+
+  const source=audio.createBufferSource();
+  source.buffer=b;
+
+  const filter=audio.createBiquadFilter();
+  filter.type="lowpass";
+  filter.frequency.value=350;
+
+  const gain=audio.createGain();
+  gain.gain.value=.18;
+
+  source.connect(filter);
+  filter.connect(gain);
+  gain.connect(audio.destination);
+  source.start();
+ }catch(e){}
+}
+
+document.addEventListener("pointerdown",initAudio,{once:true});
+
+$("sound").onclick=()=>{
+ soundEnabled=!soundEnabled;
+ $("sound").textContent=soundEnabled?"🔊 Звук":"🔇 Звук";
+};
+
+/* Сохранение */
+
+try{
+ const data=JSON.parse(localStorage.getItem(SAVE));
+
+ if(data&&Number.isInteger(data.index)&&
+    data.index>=0&&data.index<missions.length){
+  saved=data;
+ }
+}catch(e){}
+
+function saveCampaign(){
+ if(!campaign)return;
+
+ saved=JSON.parse(JSON.stringify(campaign));
+
+ try{
+  localStorage.setItem(SAVE,JSON.stringify(saved));
+ }catch(e){}
+}
+
+/* Подразделения */
+
+function createUnit(type,x,y,s,veteran=null){
  const t=TYPES[type];
+ const id=++idCounter;
+
  return {
-  id:++idCounter,
-  type,x,y,side:s,
-  number:idCounter*7+(s?12:23),
-  hp:t.hp,max:t.hp,
-  food:5,fort:0,
-  supplied:true
+  id,type,x,y,side:s,
+  number:veteran?.number??(s?31+id*5:23+id*7),
+  hp:veteran?.hp??t.hp,
+  max:t.hp,
+  food:5,
+  morale:veteran?.morale??(type==="G"?90:80),
+  xp:veteran?.xp??0,
+  battles:veteran?.battles??0,
+  wins:veteran?.wins??0,
+  fort:0,
+  supplied:true,
+  fought:false
  };
 }
 
+function personnel(u){
+ return Math.round(
+  TYPES[u.type].men*clamp(u.hp/u.max,0,1)
+ );
+}
+
+function stars(u){
+ const n=Math.min(5,Math.floor(u.xp/3));
+ return "★".repeat(n)+"☆".repeat(5-n);
+}
+
+function moraleName(u){
+ if(u.morale>=85)return "Воодушевление";
+ if(u.morale>=60)return "Уверенность";
+ if(u.morale>=40)return "Усталость";
+ if(u.morale>=20)return "Подавленность";
+ return "Паника";
+}
+
+function moraleFactor(u){
+ if(u.morale>=85)return 1.1;
+ if(u.morale>=60)return 1;
+ if(u.morale>=40)return .85;
+ if(u.morale>=20)return .7;
+ return .5;
+}
+
+function foodFactor(u){
+ return [.50,.65,.80,.95,1,1][u.food];
+}
+
+function damage(u,amount,moraleLoss=0){
+ if(u.hp<=0)return;
+
+ const before=personnel(u);
+
+ u.hp=Math.max(0,u.hp-amount);
+
+ casualties[u.side]+=before-personnel(u);
+
+ u.morale=clamp(
+  u.morale-moraleLoss-amount*1.8,0,100
+ );
+}
+
+function passable(u,p){
+ if(!inside(p.x,p.y))return false;
+
+ const t=ground(p);
+
+ if(u.type==="N"){
+  return ["O","W","B"].includes(t);
+ }
+
+ if(["O","W"].includes(t))return false;
+ if(t==="P"&&u.type!=="J")return false;
+
+ return true;
+}
+
+/* Поиск доступных путей движения */
+
+function reachable(u){
+ const queue=[{p:pos(u),path:[]}];
+ const seen=new Set([key(u.x,u.y)]);
+ const result=[];
+
+ for(let i=0;i<queue.length;i++){
+  const item=queue[i];
+  result.push(item);
+
+  if(item.path.length>=TYPES[u.type].move)continue;
+
+  for(const q of near(item.p)){
+   if(same(q,item.p)||!passable(u,q))continue;
+
+   const k=key(q.x,q.y);
+   if(seen.has(k))continue;
+
+   const diagonal=q.x!==item.p.x&&q.y!==item.p.y;
+
+   if(diagonal){
+    const a={x:q.x,y:item.p.y};
+    const b={x:item.p.x,y:q.y};
+
+    if(!passable(u,a)&&!passable(u,b))continue;
+   }
+
+   seen.add(k);
+   queue.push({p:pos(q),path:[...item.path,pos(q)]});
+  }
+ }
+
+ return result;
+}
+
+/* Рельеф и операции */
+
+function makeTerrain(){
+ const rnd=seeded(799+level*2021);
+
+ grid=Array.from({length:H},()=>
+  Array.from({length:W},()=>{
+   const v=rnd();
+
+   if(L.land==="desert")return v<.12?"H":"D";
+   if(L.land==="forest")return v<.36?"F":v<.45?"H":".";
+   if(L.land==="hills")return v<.29?"H":v<.42?"F":".";
+   if(L.land==="mountain")return v<.25?"P":v<.40?"H":".";
+   return v<.17?"F":v<.25?"H":".";
+  })
+ );
+
+ if(L.land==="river"){
+  for(let y=0;y<H;y++){
+   grid[y][6]="W";
+  }
+
+  for(const y of [1,4,6]){
+   grid[y][6]="B";
+  }
+ }
+
+ if(L.land==="coast"){
+  for(let x=0;x<W;x++){
+   grid[0][x]="O";
+   grid[1][x]="O";
+  }
+ }
+
+ if(L.land==="mountain"){
+  for(let x=0;x<W;x++){
+   grid[3][x]=".";
+   grid[6][x]=".";
+  }
+ }
+
+ objectives=L.towns.map(([x,y],i)=>{
+  let s=0;
+
+  if(L.type==="capture"||L.type==="blockade"){
+   s=i===0?0:1;
+  }
+
+  grid[y][x]=i===1?"C":"V";
+
+  return {
+   x,y,
+   name:L.names[i],
+   owner:s,
+   special:i===1&&["relief","blockade"].includes(L.type)
+  };
+ });
+
+ grid[HQ.y][HQ.x]=L.land==="desert"?"D":".";
+
+ owner=Array.from({length:H},()=>
+  Array.from({length:W},(_,x)=>x<=5?0:1)
+ );
+
+ if(L.type==="relief"){
+  const city=objectives[1];
+
+  for(const p of near(city)){
+   owner[p.y][p.x]=1;
+  }
+
+  owner[city.y][city.x]=0;
+ }
+
+ for(const o of objectives){
+  owner[o.y][o.x]=o.owner;
+ }
+}
+
+function spawnFor(type,s,preferred){
+ const sample={type};
+
+ const valid=all.filter(p=>
+  passable(sample,p)&&
+  !units.some(u=>same(u,p))&&
+  (type==="N"||owner[p.y][p.x]===s)
+ );
+
+ valid.sort((a,b)=>dist(a,preferred)-dist(b,preferred));
+
+ return valid[0]||null;
+}
+
+function setupUnits(){
+ units=[];
+ idCounter=0;
+
+ const ownTypes=["I","G","I","T","M","R","A","J"];
+ const enemyTypes=["I","G","I","T","M","R","A"];
+
+ if(level>=7)enemyTypes.push("J");
+ if(level>=10)enemyTypes.push("T");
+
+ if(L.land==="coast"||L.land==="river"){
+  ownTypes.push("N");
+  enemyTypes.push("N");
+ }
+
+ const ownPos=[
+  objectives[0],
+  L.type==="relief"?objectives[1]:{x:4,y:4},
+  {x:4,y:6},
+  {x:3,y:3},
+  {x:2,y:5},
+  {x:3,y:1},
+  {x:1,y:4},
+  {x:2,y:7},
+  L.land==="coast"?{x:2,y:0}:{x:6,y:0}
+ ];
+
+ const enemyPos=[
+  {x:8,y:2},
+  L.type==="blockade"?objectives[1]:{x:8,y:4},
+  {x:8,y:6},
+  {x:9,y:3},
+  {x:9,y:5},
+  {x:10,y:2},
+  {x:10,y:4},
+  {x:9,y:7},
+  {x:10,y:6},
+  {x:10,y:1}
+ ];
+
+ stageRoster=campaign?.roster
+  ?JSON.parse(JSON.stringify(campaign.roster)):[];
+ const available=[...stageRoster];
+
+ for(let i=0;i<ownTypes.length;i++){
+  const type=ownTypes[i];
+  const index=available.findIndex(v=>v.type===type);
+  const veteran=index>=0?available.splice(index,1)[0]:null;
+
+  const p=spawnFor(type,0,ownPos[i]);
+
+  if(!p)continue;
+
+  const u=createUnit(type,p.x,p.y,0,veteran);
+
+  if(!veteran&&campaign){
+   u.number=100+campaign.serial++;
+  }
+
+  units.push(u);
+ }
+
+ for(let i=0;i<enemyTypes.length;i++){
+  const type=enemyTypes[i];
+
+  const preferred=type==="N"
+   ?L.land==="coast"?{x:10,y:0}:{x:6,y:7}
+   :enemyPos[i];
+
+  const p=spawnFor(type,1,preferred);
+
+  if(p)units.push(createUnit(type,p.x,p.y,1));
+ }
+}
+
+/* Туман войны */
+
 function visible(p,s=0){
- if(s===0&&recon&&dist(recon,p)<=1)return true;
- return side(s).some(u=>dist(u,p)<=TYPES[u.type].sight);
+ if(!s&&recon&&dist(recon,p)<=1)return true;
+
+ return side(s).some(u=>
+  dist(u,p)<=TYPES[u.type].sight
+ );
 }
 
 function updateIntel(){
  for(const s of [0,1]){
   const memory=s?enemyIntel:intel;
+
   for(const [id,m] of memory){
    const u=unit(id);
-   if(visible(m,s)&&(!u||u.hp<=0||!same(u,m))){
+
+   if(visible(m,s)&&(!u||u.hp<=0||!same(m,u))){
     memory.delete(id);
    }
   }
@@ -583,119 +1092,153 @@ function updateIntel(){
   for(const u of side(1-s)){
    if(visible(u,s)){
     memory.set(u.id,{
-     id:u.id,x:u.x,y:u.y,hp:u.hp,
-     type:u.type,turn
+     id:u.id,x:u.x,y:u.y,
+     hp:u.hp,type:u.type,turn
     });
    }
   }
  }
 }
 
-function getSupply(s){
+/* Фронт и снабжение */
+
+function supplyArea(s){
  const reached=new Set();
  const queue=[];
 
  for(let y=0;y<H;y++){
   const x=s?W-1:0;
-  if(owner[y][x]===s){
-   queue.push({x,y});
+  const p={x,y};
+
+  if(owner[y][x]===s&&!water(p)&&ground(p)!=="P"){
    reached.add(key(x,y));
+   queue.push(p);
   }
  }
 
  for(let i=0;i<queue.length;i++){
   for(const p of neighbours(queue[i])){
    const k=key(p.x,p.y);
-   if(owner[p.y][p.x]!==s||reached.has(k))continue;
+
+   if(reached.has(k))continue;
+   if(water(p)||ground(p)==="P")continue;
+   if(owner[p.y][p.x]!==s)continue;
+
    reached.add(k);
    queue.push(p);
   }
  }
+
  return reached;
 }
 
-function calculateSupply(consume=false){
- supplies=[getSupply(0),getSupply(1)];
+function updateSupply(consume=false){
+ supplies=[supplyArea(0),supplyArea(1)];
 
- for(const u of alive()){
+ for(const u of living()){
   const old=u.supplied;
-  u.supplied=supplies[u.side].has(key(u.x,u.y));
+
+  u.supplied=u.type==="N"||
+   supplies[u.side].has(key(u.x,u.y))||
+   (u.type==="J"&&ground(u)==="P"&&
+    neighbours(u).some(p=>
+     supplies[u.side].has(key(p.x,p.y))
+    ));
 
   if(!consume)continue;
 
-  if(u.supplied)u.food=Math.min(5,u.food+2);
-  else u.food=Math.max(0,u.food-1);
+  if(u.supplied){
+   u.food=Math.min(5,u.food+2);
+   u.morale+=u.fought?1:4;
+  }else{
+   u.food=Math.max(0,u.food-1);
+   u.morale-=8;
+  }
 
-  if(!u.side&&old&&!u.supplied){
-   log(u.number+"-я дивизия отрезана от тыла!","#f0a272");
-  }
-  if(!u.side&&!old&&u.supplied){
-   log("Снабжение "+u.number+"-й дивизии восстановлено.","#b7dca1");
-  }
+  if(!u.side&&!linked(u))u.morale-=4;
 
   if(u.food===0){
-   u.hp-=1;
+   damage(u,1,8);
+
    if(!u.side){
-    log(u.number+"-я дивизия несёт потери от голода.","#f19880");
-    const p=center(u);
-    floating(p.x,p.y-20,"ГОЛОД −1","#ff9977");
+    log(u.number+"-е соединение несёт потери от голода.","#e99b80");
    }
+  }
+
+  u.morale=clamp(u.morale,0,100);
+
+  if(!u.side&&old&&!u.supplied){
+   log("Снабжение "+u.number+"-го соединения прервано!","#f3aa7c");
+  }
+
+  if(!u.side&&!old&&u.supplied){
+   log("Снабжение "+u.number+"-го соединения восстановлено.","#b8dc9d");
   }
  }
 }
 
-function foodFactor(u){
- return [.50,.65,.80,.95,1,1][u.food];
-}
+function updateFront(){
+ const next=owner.map(r=>[...r]);
 
-function captureTerritory(){
- previousOwner=owner.map(row=>[...row]);
- const next=owner.map(row=>[...row]);
+ for(const p of all){
+  if(water(p))continue;
 
- for(const p of cells()){
-  const occupants=alive().filter(u=>same(u,p));
+  const occupants=living().filter(u=>
+   u.type!=="N"&&same(u,p)
+  );
+
   if(occupants.length){
    next[p.y][p.x]=occupants[0].side;
    continue;
   }
 
-  // Ключевые позиции требуют непосредственного занятия.
   if(objectives.some(o=>same(o,p)))continue;
 
-  const score=[0,0];
+  const force=[0,0];
 
-  for(const u of alive()){
-   if(dist(u,p)<=1){
-    score[u.side]+=u.hp/Math.max(1,u.max);
+  for(const u of living()){
+   if(u.type!=="N"&&dist(u,p)<=1){
+    force[u.side]+=u.hp/u.max;
    }
   }
 
-  if(score[0]>score[1]+.15)next[p.y][p.x]=0;
-  if(score[1]>score[0]+.15)next[p.y][p.x]=1;
+  if(force[0]>force[1]+.15)next[p.y][p.x]=0;
+  if(force[1]>force[0]+.15)next[p.y][p.x]=1;
  }
 
  owner=next;
- frontChanged=performance.now();
 
  for(const o of objectives){
-  const occupant=alive().find(u=>same(u,o));
+  const occupant=living().find(u=>u.type!=="N"&&same(u,o));
+
   if(occupant&&occupant.side!==o.owner){
    o.owner=occupant.side;
+
    const p=center(o);
-   floating(p.x,p.y-35,o.owner?"ПОТЕРЯНО":"ЗАНЯТО",
-    o.owner?"#ffb39a":"#d8eeae");
-   log(o.name+(o.owner?" потерян.":" возвращён."),
-    o.owner?"#efa08b":"#b6db98");
+
+   floating(p.x,p.y-30,
+    o.owner?"ПОТЕРЯНО":"ЗАНЯТО",
+    o.owner?"#ffb095":"#d9f3a7"
+   );
+
+   log(o.name+(o.owner?" потерян.":" занят."),
+    o.owner?"#ed9c84":"#b7df9e");
   }
+
   owner[o.y][o.x]=o.owner;
  }
 }
 
+/* Телефонные кабели */
+
 function buildCables(){
  cables=new Map();
+
  for(const u of ours()){
+  if(u.type==="N")continue;
+
   cables.set(u.id,{
-   path:[pos(HQ),...route(HQ,u)],
+   path:[pos(HQ),...line(HQ,u)],
    cut:null
   });
  }
@@ -710,43 +1253,48 @@ function controllable(u){
 }
 
 function extendCable(u){
- const cable=cables.get(u.id);
- if(!cable)return;
+ const c=cables.get(u.id);
+ if(!c)return;
 
- const last=cable.path[cable.path.length-1];
+ const last=c.path[c.path.length-1];
 
- for(const p of route(last,u)){
-  const previous=cable.path.findIndex(q=>same(q,p));
+ for(const p of line(last,u)){
+  const i=c.path.findIndex(q=>same(q,p));
 
-  if(previous>=0&&!cable.cut){
-   cable.path.splice(previous+1);
-  }else{
-   cable.path.push(p);
-  }
+  if(i>=0&&!c.cut)c.path.splice(i+1);
+  else c.path.push(p);
  }
 }
 
 function checkCables(moves,checked){
  for(const m of moves){
-  if(!m.u.side||same(m.from,m.to))continue;
+  if(!m.u.side||m.u.type==="N"||same(m.from,m.to))continue;
 
   for(const u of ours()){
-   const cable=cables.get(u.id);
-   if(!cable||cable.cut)continue;
+   const c=cables.get(u.id);
 
-   const checkKey=m.u.id+"-"+u.id;
-   if(checked.has(checkKey))continue;
+   if(!c||c.cut)continue;
 
-   const index=cable.path.findIndex(p=>same(p,m.to));
-   if(index<=0)continue;
+   const id=m.u.id+"-"+u.id;
 
-   checked.add(checkKey);
+   if(checked.has(id))continue;
+
+   const i=c.path.findIndex(p=>same(p,m.to));
+
+   if(i<=0)continue;
+
+   checked.add(id);
 
    if(Math.random()<.35){
-    cable.cut={...pos(m.to),index};
-    const c=center(m.to);
-    floating(c.x,c.y-25,"ОБРЫВ!","#ff9e7b");
-    log("☎ Потеряна связь с "+u.number+"-й дивизией.","#f09980");
+    c.cut={...pos(m.to),index:i};
+
+    const p=center(m.to);
+
+    floating(p.x,p.y-30,"ОБРЫВ!","#ffa482");
+
+    log("☎ Нет связи с "+u.number+"-м соединением.","#f19c84");
+
+    tone(180,.3);
    }
   }
  }
@@ -754,674 +1302,560 @@ function checkCables(moves,checked){
 
 function repairCables(){
  for(const u of ours()){
-  const cable=cables.get(u.id);
-  if(!cable?.cut)continue;
+  const c=cables.get(u.id);
 
-  if(ours().some(v=>same(v,cable.cut))&&
-     !enemy().some(v=>same(v,cable.cut))){
+  if(!c?.cut)continue;
 
-   const p=center(cable.cut);
-   cable.cut=null;
+  if(ours().some(v=>v.type!=="N"&&same(v,c.cut))&&
+     !enemy().some(v=>same(v,c.cut))){
 
-   floating(p.x,p.y-25,"СВЯЗЬ ВОССТАНОВЛЕНА","#d8eab2");
-   log("☎ "+u.number+"-я дивизия снова на связи.","#b4de99");
+   const p=center(c.cut);
+
+   c.cut=null;
+
+   floating(p.x,p.y-25,"СВЯЗЬ ВОССТАНОВЛЕНА","#d9efa5");
+
+   log("☎ Связь с "+u.number+"-м соединением восстановлена.","#bade9d");
+
+   tone(550,.15);
   }
  }
 }
 
-/* =========================================
-   ИИ ПРОТИВНИКА
-   План создаётся до передачи управления игроку.
-   Приказы игрока здесь не используются.
-========================================= */
+/* ==========================================
+   ИИ: ВСЕ ПРИКАЗЫ ФИКСИРУЮТСЯ
+   ДО ПЕРЕДАЧИ ХОДА ИГРОКУ
+========================================== */
 
 function planAI(){
  const group=enemy().map(u=>({...u}));
- const known=[...enemyIntel.values()].filter(m=>turn-m.turn<=3);
- const style=mission[3];
 
- const bold=style==="Решительный";
- const cautious=style==="Осторожный";
- const mobile=style==="Манёвренный";
+ const known=[...enemyIntel.values()]
+  .filter(m=>turn-m.turn<=3);
 
- const primary=objectives.map((o,i)=>{
-  const remembered=known
-   .filter(m=>dist(m,o)<=1)
-   .reduce((sum,m)=>sum+m.hp/(1+turn-m.turn),0);
+ const plans=[];
+ const shots=[];
+ const reserved=new Map();
 
-  const nearby=group.filter(u=>dist(u,o)<=3).length;
+ const bold=commander==="Решительный";
+ const cautious=commander==="Осторожный";
+ const mobile=commander==="Манёвренный";
 
-  return {
-   i,
-   score:(o.owner===0?14:1)
-    +nearby*2-remembered*.48
-    +Math.random()*5
-    +(focus===i?3:0)
-  };
+ const priorities=objectives.map((o,i)=>{
+  const threat=known.filter(m=>dist(m,o)<=1)
+   .reduce((n,m)=>n+m.hp/(1+turn-m.turn),0);
+
+  const friends=group.filter(u=>dist(u,o)<=3).length;
+
+  let score=(o.owner===0?13:5)+friends*1.8-threat*.42;
+
+  if(o.special)score+=8;
+
+  if(L.type==="capture"&&o.owner===1)score+=6;
+
+  if(L.type==="blockade"&&o.special)score+=10;
+
+  score+=Math.random()*5;
+
+  return {i,score};
  });
 
- if(turn===1||turn%3===0||objectives[focus].owner===1){
-  primary.sort((a,b)=>b.score-a.score);
-  focus=primary[0].i;
+ if(turn===1||turn%3===0){
+  priorities.sort((a,b)=>b.score-a.score);
+  focus=priorities[0].i;
  }
 
- const reservations=new Map();
- const result=[];
+ const mainTarget=objectives[focus];
 
  group.sort((a,b)=>b.hp-a.hp);
 
  for(let i=0;i<group.length;i++){
   const u=group[i];
   const t=TYPES[u.type];
-  const weak=u.hp/u.max<.4||u.food<=1;
 
-  const ownTargets=objectives.filter(o=>o.owner===1);
-  const nearest=[...objectives].sort((a,b)=>dist(u,a)-dist(u,b))[0];
+  const nearest=[...objectives].sort(
+   (a,b)=>dist(a,u)-dist(b,u)
+  )[0];
 
-  let target=i%3===2?nearest:objectives[focus];
+  let target=i%3===2?nearest:mainTarget;
 
-  if(cautious&&ownTargets.length&&i%3===0){
-   target=ownTargets.sort((a,b)=>dist(a,u)-dist(b,u))[0];
+  if(L.type==="blockade"&&i%2===0){
+   target=objectives[1];
   }
 
-  let best=-Infinity;
-  let destination=pos(u);
-
-  for(const p of around(u,t.move)){
-   const zone=ground(p);
-   const objective=objectives.find(o=>same(p,o));
-
-   const defenders=known.filter(m=>same(m,p));
-   const knownPower=defenders.reduce(
-    (sum,m)=>sum+m.hp/(1+turn-m.turn),0
+  if(u.type==="N"){
+   const coastal=objectives.filter(o=>
+    near(o,2).some(p=>water(p))
    );
 
-   const nearbyKnown=known.filter(m=>dist(m,p)===1)
-    .reduce((sum,m)=>sum+m.hp/(1+turn-m.turn),0);
+   if(coastal.length)target=coastal[0];
+  }
 
-   const reserved=reservations.get(key(p.x,p.y))||0;
-   const supply=supplies[1].has(key(p.x,p.y));
+  if(t.range){
+   const possible=known.filter(m=>
+    dist(u,m)<=t.range&&dist(u,m)>0
+   );
 
-   let score=-dist(p,target)*4.2;
+   possible.sort((a,b)=>
+    (b.hp/(1+turn-b.turn))-
+    (a.hp/(1+turn-a.turn))
+   );
+
+   if(possible.length&&Math.random()<.82){
+    const m=possible[0];
+
+    shots.push(Object.freeze({
+     id:u.id,x:m.x,y:m.y
+    }));
+
+    plans.push(Object.freeze({
+     id:u.id,path:Object.freeze([])
+    }));
+
+    continue;
+   }
+  }
+
+  const weak=u.hp<.4*u.max||u.food<=1||u.morale<35;
+
+  let best=-Infinity;
+  let chosen=[];
+
+  for(const candidate of reachable(u)){
+   const p=candidate.p;
+   const zone=ground(p);
+   const obj=objectives.find(o=>same(o,p));
+
+   const power=known.filter(m=>same(m,p))
+    .reduce((n,m)=>n+m.hp/(1+turn-m.turn),0);
+
+   const nearby=known.filter(m=>dist(m,p)===1)
+    .reduce((n,m)=>n+m.hp/(1+turn-m.turn),0);
+
+   const count=reserved.get(key(p.x,p.y))||0;
+
+   const supplied=supplies[1].has(key(p.x,p.y));
+
+   let score=-dist(p,target)*4.5;
+
    score+=TERRAIN[zone].def*(cautious?9:5);
    score+=Math.random()*(mobile?4:2);
 
-   if(objective)score+=objective.owner===0?9:5;
+   if(obj)score+=obj.owner===0?9:5;
 
-   if(knownPower){
-    score+=(u.hp-knownPower)*.65;
-    score+=bold?5:2;
+   if(power){
+    score+=(u.hp-power)*.65+(bold?5:2);
    }
 
-   score-=nearbyKnown*(cautious?.19:.07);
+   score-=nearby*(cautious?.18:.07);
 
-   if(weak){
-    score+=supply?12:-9;
-    score-=knownPower*1.1;
+   if(u.type!=="N"){
+    if(weak)score+=supplied?12:-8;
+    if(!u.supplied&&supplied)score+=17;
+    if(owner[p.y][p.x]===0)score+=mobile?3:1;
    }
 
-   if(!u.supplied)score+=supply?18:0;
    if(u.type==="T"&&zone==="F")score-=3;
-   if(u.type==="T"&&zone===".")score+=1;
+   if(u.type==="J"&&zone==="P")score+=3;
 
-   if(same(u,p)){
-    score+=u.fort*.7;
-    if(!objective&&!weak)score-=2;
+   if(same(p,u)){
+    score+=u.fort*.8;
+    if(!obj&&!weak)score-=1.5;
    }
 
-   if(reserved>=2)score-=20;
-   else if(reserved===1)score-=knownPower?1:5;
-
-   if(owner[p.y][p.x]===0)score+=mobile?3:1;
-   if(u.food<3&&!supply)score-=5;
+   if(count>=2)score-=19;
+   else if(count===1)score-=power?1:5;
 
    if(score>best){
     best=score;
-    destination=pos(p);
+    chosen=candidate.path.map(q=>Object.freeze(pos(q)));
    }
   }
 
-  const k=key(destination.x,destination.y);
-  reservations.set(k,(reservations.get(k)||0)+1);
+  const end=chosen.length?chosen[chosen.length-1]:u;
+  const k=key(end.x,end.y);
 
-  result.push(Object.freeze({
+  reserved.set(k,(reserved.get(k)||0)+1);
+
+  plans.push(Object.freeze({
    id:u.id,
-   x:destination.x,
-   y:destination.y
+   path:Object.freeze(chosen)
   }));
  }
 
- return Object.freeze(result);
+ let bomb=null;
+
+ if(turn>=enemyBombReady){
+  const targets=known.filter(m=>turn-m.turn<=2);
+
+  if(targets.length){
+   targets.sort((a,b)=>
+    b.hp/(1+turn-b.turn)-a.hp/(1+turn-a.turn)
+   );
+
+   const choice=targets[
+    Math.floor(Math.random()*Math.min(3,targets.length))
+   ];
+
+   bomb=Object.freeze(pos(choice));
+   enemyBombReady=turn+3;
+  }
+ }
+
+ return Object.freeze({
+  moves:Object.freeze(plans),
+  shots:Object.freeze(shots),
+  bomb
+ });
 }
 
 function startTurn(){
+ phase="preparing";
+
  selected=null;
  drag=null;
- orders.clear();
  mode="";
  radioId=null;
  scouted=false;
  recon=null;
  bombTarget=null;
 
- updateIntel();
- calculateSupply(false);
+ orders.clear();
+ fireOrders.clear();
 
- // Фиксация скрытого плана противника.
- enemyOrders=planAI();
+ for(const u of living())u.fought=false;
+
+ updateSupply(false);
+ updateIntel();
+
+ enemyPlan=planAI();
 
  phase="planning";
- log("Ход "+turn+". Приказы противника зафиксированы.","#e2c686");
 
- hint("Выберите дивизию и укажите направление движения. "+
-      "Можно использовать перетаскивание.");
+ log("Ход "+turn+". Приказы противника зафиксированы.","#dfc47f");
+
+ hint("Распределите силы и отдайте приказы. Противник уже принял решение.");
 
  updateUI();
 }
 
-/* =========================================
-   СОЗДАНИЕ СРАЖЕНИЯ
-========================================= */
+/* ==========================================
+   ГРАФИКА МЕСТНОСТИ
+========================================== */
 
-function loadLevel(i){
- level=i;
- mission=missions[i];
-
- turn=1;
- phase="loading";
-
- $("level").value=i;
- $("result").style.display="none";
- $("log").innerHTML="";
- $("title").textContent=String(i+1).padStart(2,"0")+". "+mission[0];
-
- $("brief").textContent="Удержите минимум две позиции из трёх к концу "+
-  mission[1]+"-го хода.";
-
- const rnd=randomSeed(3541+i*917);
-
- grid=Array.from({length:H},()=>{
-  return Array.from({length:W},()=>{
-   const value=rnd();
-   if(value<mission[2])return "F";
-   if(value<mission[2]+.105)return "H";
-   return ".";
-  });
- });
-
- objectives=[
-  {x:4,y:1,name:mission[4],owner:0},
-  {x:4,y:3,name:mission[5],owner:0},
-  {x:4,y:5,name:mission[6],owner:0}
- ];
-
- objectives.forEach((o,j)=>grid[o.y][o.x]=j===1?"C":"V");
-
- grid[3][0]=".";
-
- owner=Array.from({length:H},()=>
-  Array.from({length:W},(_,x)=>x<=4?0:1)
- );
-
- previousOwner=null;
-
- units=[];
- idCounter=0;
- losses=[0,0];
-
- const player=[
-  ["I",4,1],["G",4,3],["I",4,5],
-  ["T",2,2],["M",2,4],["R",2,0]
- ];
-
- const opponents=[
-  ["I",7,1],["T",8,2],["I",7,3],
-  ["M",8,4],["I",7,5]
- ];
-
- if(i<=2)player.push(["G",2,6]);
- if(i>=5)opponents.push(["R",8,0]);
- if(i>=6){
-  player.push(["T",2,6]);
-  opponents.push(["T",8,6]);
- }
- if(i>=7)opponents.push(["G",9,3]);
- if(i>=9){
-  player.push(["G",3,0]);
-  opponents.push(["M",9,5]);
- }
-
- for(const a of player)units.push(createUnit(...a,0));
- for(const a of opponents)units.push(createUnit(...a,1));
-
- particles=[];
- texts=[];
- smokes=[];
- movement=null;
- plane=null;
- hover=null;
-
- bombReady=1;
- radioReady=1;
- focus=1;
- radioId=null;
- drag=null;
-
- intel=new Map();
- enemyIntel=new Map();
-
- for(const u of enemy()){
-  intel.set(u.id,{...pos(u),turn:0,hp:u.hp,type:u.type});
- }
-
- for(const u of ours()){
-  enemyIntel.set(u.id,{...pos(u),turn:0,hp:u.hp,type:u.type});
- }
-
- buildCables();
- calculateSupply(false);
- createMap();
-
- log("Штаб развёрнут. Продовольствие доставлено.");
- log("Связь со всеми дивизиями установлена.","#b4d897");
-
- startTurn();
-}
-
-/* =========================================
-   ГРАФИКА КАРТЫ
-========================================= */
-
-function createMap(){
+function createBackground(){
  background=document.createElement("canvas");
- background.width=1100;
- background.height=770;
+ background.width=1200;
+ background.height=800;
 
  const g=background.getContext("2d");
- const rnd=randomSeed(801+level*190);
+ const rnd=seeded(401+level*1237);
 
- g.fillStyle="#a7a57c";
- g.fillRect(0,0,1100,770);
+ g.fillStyle=L.land==="desert"?"#c9ac71":"#a5a47b";
+ g.fillRect(0,0,1200,800);
 
  for(let i=0;i<500;i++){
-  g.fillStyle=rnd()<.5?"#7c905329":"#ceb78231";
+  g.fillStyle=rnd()<.5?"#7f905522":"#d3ba812e";
+
   g.beginPath();
-  g.ellipse(rnd()*1100,rnd()*770,
-   20+rnd()*80,10+rnd()*40,rnd()*3,0,Math.PI*2);
+  g.ellipse(
+   rnd()*1200,rnd()*800,
+   15+rnd()*75,10+rnd()*45,
+   rnd()*3,0,Math.PI*2
+  );
   g.fill();
  }
 
- for(let i=0;i<22000;i++){
-  g.fillStyle=rnd()<.5?"#25311c12":"#fffbe21a";
-  g.fillRect(rnd()*1100,rnd()*770,rnd()*3+1,rnd()*2+1);
+ for(let i=0;i<24000;i++){
+  g.fillStyle=rnd()<.5?"#232e2012":"#fff4d217";
+  g.fillRect(rnd()*1200,rnd()*800,1+rnd()*3,1+rnd()*2);
  }
 
  function road(points){
   for(const [color,width] of [
-   ["#766b478f",10],["#d5c196",6]
+   ["#786a478f",9],
+   ["#d6c098",5]
   ]){
-   g.lineJoin="round";
    g.strokeStyle=color;
    g.lineWidth=width;
+   g.lineJoin="round";
    g.beginPath();
-   points.forEach(([x,y],i)=>{
-    if(i)g.lineTo(x,y);
-    else g.moveTo(x,y);
+
+   points.forEach((p,i)=>{
+    if(i)g.lineTo(p.x,p.y);
+    else g.moveTo(p.x,p.y);
    });
+
    g.stroke();
   }
  }
 
- road([[0,385],[200,360],[350,405],[495,385],
-  [720,350],[910,400],[1100,375]]);
+ const townCenters=objectives.map(center);
 
- road([[495,0],[495,165],[460,270],
-  [495,385],[530,480],[495,605],[470,770]]);
+ road([
+  {x:0,y:450},
+  {x:190,y:420},
+  townCenters[1],
+  {x:970,y:430},
+  {x:1200,y:380}
+ ]);
 
- road([[0,130],[180,170],[310,140],
-  [495,165],[730,125],[900,155],[1100,130]]);
+ road([
+  townCenters[0],
+  {x:(townCenters[0].x+townCenters[1].x)/2+30,
+   y:(townCenters[0].y+townCenters[1].y)/2},
+  townCenters[1],
+  townCenters[2]
+ ]);
 
- road([[0,610],[220,570],[495,605],
-  [680,575],[835,620],[1100,590]]);
-
- for(const p of cells()){
+ for(const p of all){
   const c=center(p);
   const t=ground(p);
 
-  if(t==="F"){
-   for(let i=0;i<45;i++){
-    const x=c.x+(rnd()-.5)*95;
-    const y=c.y+(rnd()-.5)*94;
+  if(["W","O","B"].includes(t)){
+   g.fillStyle=t==="O"?"#537f96":"#6794a4";
+   g.fillRect(p.x*S,p.y*S,S,S);
 
-    g.fillStyle="#25382344";
+   for(let i=0;i<16;i++){
+    const x=p.x*S+rnd()*80;
+    const y=p.y*S+rnd()*95;
+
+    g.strokeStyle="#e8f4e847";
+    g.lineWidth=1.4;
     g.beginPath();
-    g.ellipse(x+4,y+5,10,5,0,0,Math.PI*2);
+    g.moveTo(x,y);
+    g.quadraticCurveTo(x+7,y-4,x+18,y);
+    g.stroke();
+   }
+
+   if(t==="B"){
+    g.fillStyle="#493e2d";
+    g.fillRect(p.x*S,c.y-15,S,30);
+
+    g.fillStyle="#aa9067";
+    g.fillRect(p.x*S,c.y-11,S,22);
+
+    g.strokeStyle="#6a533c";
+    g.lineWidth=2;
+
+    for(let x=p.x*S;x<(p.x+1)*S;x+=9){
+     g.beginPath();
+     g.moveTo(x,c.y-11);
+     g.lineTo(x,c.y+11);
+     g.stroke();
+    }
+   }
+
+   continue;
+  }
+
+  if(t==="F"){
+   for(let i=0;i<37;i++){
+    const x=c.x+(rnd()-.5)*89;
+    const y=c.y+(rnd()-.5)*86;
+
+    g.fillStyle="#273a2945";
+    g.beginPath();
+    g.ellipse(x+4,y+5,9,5,0,0,Math.PI*2);
     g.fill();
 
-    g.fillStyle="#554e33";
+    g.fillStyle="#574e32";
     g.fillRect(x-1,y,3,7);
 
-    g.fillStyle=["#435c39","#50683d","#617649","#385333"]
+    g.fillStyle=["#405b38","#536c3f","#66784c","#3b5435"]
      [Math.floor(rnd()*4)];
 
     g.beginPath();
-    g.moveTo(x,y-10-rnd()*13);
-    g.lineTo(x-9,y+4);
-    g.lineTo(x+9,y+4);
+    g.moveTo(x,y-11-rnd()*11);
+    g.lineTo(x-8,y+4);
+    g.lineTo(x+8,y+4);
     g.closePath();
     g.fill();
    }
   }
 
   if(t==="H"){
-   g.strokeStyle="#7f693fbb";
-   g.lineWidth=1.5;
+   g.strokeStyle="#806c43be";
+   g.lineWidth=1.4;
 
    for(let i=0;i<6;i++){
     g.beginPath();
-    g.ellipse(c.x,c.y,47-i*6,33-i*4,-.35,0,Math.PI*2);
+    g.ellipse(c.x,c.y,43-i*6,31-i*4,-.35,0,Math.PI*2);
     g.stroke();
    }
 
-   g.fillStyle="#50462b";
+   g.fillStyle="#55472f";
    g.font="bold 12px Georgia";
-   g.fillText("▲ "+Math.floor(150+rnd()*150),c.x-22,c.y+4);
+
+   g.fillText("▲ "+Math.floor(150+rnd()*160),c.x-21,c.y+4);
+  }
+
+  if(t==="P"){
+   for(let i=0;i<4;i++){
+    const x=c.x+(rnd()-.5)*44;
+    const y=c.y+(rnd()-.5)*35;
+
+    g.fillStyle="#797768";
+
+    g.beginPath();
+    g.moveTo(x-30,y+25);
+    g.lineTo(x,y-34);
+    g.lineTo(x+30,y+25);
+    g.closePath();
+    g.fill();
+
+    g.fillStyle="#4f534b";
+
+    g.beginPath();
+    g.moveTo(x,y-34);
+    g.lineTo(x+30,y+25);
+    g.lineTo(x+4,y+18);
+    g.closePath();
+    g.fill();
+
+    g.fillStyle="#dedac6";
+    g.beginPath();
+    g.moveTo(x,y-34);
+    g.lineTo(x-10,y-15);
+    g.lineTo(x,y-18);
+    g.lineTo(x+11,y-13);
+    g.closePath();
+    g.fill();
+   }
+  }
+
+  if(t==="D"){
+   for(let i=0;i<7;i++){
+    const x=c.x+(rnd()-.5)*70;
+    const y=c.y+(rnd()-.5)*70;
+
+    g.strokeStyle="#a3814977";
+    g.lineWidth=2;
+
+    g.beginPath();
+    g.moveTo(x-15,y);
+    g.quadraticCurveTo(x,y-8,x+15,y);
+    g.stroke();
+   }
   }
 
   if(t==="V"||t==="C"){
-   g.fillStyle="#81745577";
+   g.fillStyle="#77684e77";
+
    g.beginPath();
-   g.ellipse(c.x,c.y,48,41,0,0,Math.PI*2);
+   g.ellipse(c.x,c.y,45,39,0,0,Math.PI*2);
    g.fill();
 
-   for(let i=0;i<(t==="C"?29:14);i++){
+   for(let i=0;i<(t==="C"?28:15);i++){
     g.save();
-    g.translate(c.x+(rnd()-.5)*83,c.y+(rnd()-.5)*73);
-    g.rotate((rnd()-.5)*.65);
 
-    g.fillStyle="#4a3d35";
-    g.fillRect(-4,-2,13,10);
+    g.translate(
+     c.x+(rnd()-.5)*77,
+     c.y+(rnd()-.5)*69
+    );
 
-    g.fillStyle=rnd()<.5?"#93644c":"#736050";
-    g.fillRect(-6,-5,13,10);
+    g.rotate((rnd()-.5)*.8);
 
-    g.fillStyle="#bf9a77";
-    g.fillRect(-6,-5,13,3);
+    g.fillStyle="#4d4032";
+    g.fillRect(-4,-1,12,10);
+
+    g.fillStyle=rnd()<.5?"#98644a":"#71614e";
+    g.fillRect(-6,-5,12,10);
+
+    g.fillStyle="#c39d79";
+    g.fillRect(-6,-5,12,3);
+
     g.restore();
    }
   }
  }
 
- g.strokeStyle="#35413343";
+ g.strokeStyle="#34423145";
  g.lineWidth=1;
 
  for(let x=0;x<=W;x++){
   g.beginPath();
   g.moveTo(x*S,0);
-  g.lineTo(x*S,770);
+  g.lineTo(x*S,800);
   g.stroke();
  }
 
  for(let y=0;y<=H;y++){
   g.beginPath();
   g.moveTo(0,y*S);
-  g.lineTo(1100,y*S);
+  g.lineTo(1200,y*S);
   g.stroke();
  }
 
- g.fillStyle="#38432d";
  g.font="bold 12px Arial";
+ g.fillStyle="#303d2d";
 
  for(let x=0;x<W;x++){
   g.fillText(String.fromCharCode(65+x),x*S+6,15);
  }
+
  for(let y=0;y<H;y++){
-  g.fillText(y+1,6,y*S+55);
+  g.fillText(y+1,6,y*S+50);
  }
 }
 
-function box(g,x,y,w,h,r=4){
+function rect(g,x,y,w,h,r=4){
  g.beginPath();
  g.roundRect(x,y,w,h,r);
 }
 
-function drawFront(time){
- for(const p of cells()){
-  const s=owner[p.y][p.x];
-
-  if(showFront){
-   ctx.fillStyle=s?"#27548324":"#aa332220";
-   ctx.fillRect(p.x*S,p.y*S,S,S);
-  }
-
-  if(showSupply){
-   const supplied=supplies[0].has(key(p.x,p.y));
-
-   ctx.fillStyle=s===0
-    ?supplied?"#76bf535a":"#e58d286b"
-    :"#26374940";
-
-   ctx.fillRect(p.x*S,p.y*S,S,S);
-  }
-
-  if(!visible(p)){
-   ctx.fillStyle="#1b283243";
-   ctx.fillRect(p.x*S,p.y*S,S,S);
-  }
-
-  if(previousOwner&&previousOwner[p.y][p.x]!==s){
-   const alpha=1-(time-frontChanged)/1500;
-   if(alpha>0){
-    ctx.fillStyle=`rgba(255,215,100,${alpha*.22})`;
-    ctx.fillRect(p.x*S,p.y*S,S,S);
-   }
-  }
- }
-
- if(!showFront)return;
-
- function border(x1,y1,x2,y2,s,vertical){
-  ctx.save();
-  ctx.lineCap="round";
-
-  function stroke(color,width,dx,dy){
-   ctx.strokeStyle=color;
-   ctx.lineWidth=width;
-   ctx.beginPath();
-   ctx.moveTo(x1+dx,y1+dy);
-   ctx.lineTo(x2+dx,y2+dy);
-   ctx.stroke();
-  }
-
-  stroke("#302e26b0",8,0,0);
-
-  const a=s?"#507ca7":"#c04e39";
-  const b=s?"#c04e39":"#507ca7";
-
-  stroke(a,3,vertical?-1.6:0,vertical?0:-1.6);
-  stroke(b,3,vertical?1.6:0,vertical?0:1.6);
-
-  ctx.restore();
- }
-
- for(let y=0;y<H;y++){
-  for(let x=0;x<W;x++){
-   const s=owner[y][x];
-
-   if(x<W-1&&s!==owner[y][x+1]){
-    border((x+1)*S,y*S,(x+1)*S,(y+1)*S,s,true);
-   }
-
-   if(y<H-1&&s!==owner[y+1][x]){
-    border(x*S,(y+1)*S,(x+1)*S,(y+1)*S,s,false);
-   }
-  }
- }
-}
-
-function drawObjective(o,time){
- const p=center(o);
- ctx.save();
-
- ctx.setLineDash([6,5]);
- ctx.strokeStyle="#ffe29a";
- ctx.lineWidth=2.2+Math.sin(time*.003)*.5;
- ctx.strokeRect(p.x-49,p.y-49,98,98);
- ctx.setLineDash([]);
-
- ctx.strokeStyle="#473a2c";
- ctx.lineWidth=2;
- ctx.beginPath();
- ctx.moveTo(p.x-42,p.y-12);
- ctx.lineTo(p.x-42,p.y-46);
- ctx.stroke();
-
- ctx.fillStyle=o.owner?"#365775":"#a33c30";
- ctx.beginPath();
- ctx.moveTo(p.x-42,p.y-46);
- ctx.lineTo(p.x-18,p.y-43+Math.sin(time*.005)*2);
- ctx.lineTo(p.x-20,p.y-30);
- ctx.lineTo(p.x-42,p.y-32);
- ctx.closePath();
- ctx.fill();
-
- ctx.font="bold 13px Georgia";
- ctx.textAlign="center";
-
- const width=ctx.measureText(o.name).width+15;
-
- ctx.fillStyle="#222b24e6";
- box(ctx,p.x-width/2,p.y+33,width,18,3);
- ctx.fill();
-
- ctx.fillStyle="#f3dba1";
- ctx.fillText(o.name,p.x,p.y+46);
-
- ctx.restore();
-}
-
-function drawCableLines(){
- if(!wires)return;
-
- for(const u of ours()){
-  const cable=cables.get(u.id);
-  if(!cable)continue;
-
-  const offset=((u.id%7)-3)*2;
-
-  for(let i=1;i<cable.path.length;i++){
-   const a=center(cable.path[i-1]);
-   const b=center(cable.path[i]);
-
-   const broken=cable.cut&&i>=cable.cut.index;
-
-   ctx.save();
-
-   ctx.lineWidth=broken?2.6:1.65;
-   ctx.strokeStyle=broken?"#9e2f25":"#25271fd0";
-
-   if(broken)ctx.setLineDash([6,5]);
-
-   ctx.beginPath();
-   ctx.moveTo(a.x+offset,a.y+offset);
-   ctx.quadraticCurveTo(
-    (a.x+b.x)/2+offset+6,
-    (a.y+b.y)/2+offset+6,
-    b.x+offset,b.y+offset
-   );
-   ctx.stroke();
-
-   ctx.restore();
-  }
- }
-}
-
-function drawCableDamage(){
- for(const u of ours()){
-  const cut=cables.get(u.id)?.cut;
-  if(!cut)continue;
-
-  const p=center(cut);
-
-  ctx.save();
-  ctx.fillStyle="#8f2521";
-  ctx.strokeStyle="#ffdbab";
-  ctx.lineWidth=2;
-
-  ctx.beginPath();
-  ctx.arc(p.x+34,p.y-32,13,0,Math.PI*2);
-  ctx.fill();ctx.stroke();
-
-  ctx.fillStyle="#fff0d9";
-  ctx.font="bold 20px Arial";
-  ctx.textAlign="center";
-  ctx.fillText("×",p.x+34,p.y-25);
-  ctx.restore();
- }
-}
-
-function drawHQ(){
- const p=center(HQ);
- ctx.save();
- ctx.fillStyle="#463c27";
- ctx.strokeStyle="#ead392";
- ctx.lineWidth=2;
-
- box(ctx,p.x-40,p.y+19,80,29);
- ctx.fill();ctx.stroke();
-
- ctx.font="bold 14px Georgia";
- ctx.textAlign="center";
- ctx.fillStyle="#f2d795";
- ctx.fillText("★ ШТАБ",p.x,p.y+39);
- ctx.restore();
-}
+/* Подразделения и значки */
 
 function token(g,u,x,y,scale=1,chosen=false,ghost=false){
  g.save();
+
  g.translate(x,y);
  g.scale(scale,scale);
 
  if(ghost)g.globalAlpha=.58;
 
- if(u.fort>0&&!ghost){
-  g.strokeStyle="#4c3c27";
+ if(u.fort>0&&!ghost&&u.type!=="N"){
+  g.strokeStyle="#493b28";
   g.lineWidth=3;
 
   for(let i=0;i<u.fort;i++){
    const a=i*Math.PI/2;
+
    g.beginPath();
-   g.arc(0,0,38,a+.15,a+1.3);
+   g.arc(0,0,36,a+.15,a+1.25);
    g.stroke();
   }
  }
 
  if(chosen){
-  g.strokeStyle="#ffe695";
+  g.strokeStyle="#ffe585";
   g.lineWidth=3;
-  box(g,-37,-28,74,56,5);
+  rect(g,-36,-27,72,54,5);
   g.stroke();
  }
 
- g.shadowColor="#0009";
+ g.shadowColor="#0008";
  g.shadowBlur=5;
  g.shadowOffsetY=4;
 
- g.fillStyle=ghost?"#626961":u.side?"#40596f":"#a33d31";
- box(g,-32,-22,64,44);
+ g.fillStyle=ghost?"#646961":u.side?"#405a72":"#a63c30";
+
+ rect(g,-31,-21,62,42,4);
  g.fill();
 
  g.shadowColor="transparent";
- g.strokeStyle=ghost?"#b7bcad":"#eee2c8";
+
+ g.strokeStyle=ghost?"#c4c5b8":"#efe5cc";
  g.lineWidth=1.5;
 
  if(ghost)g.setLineDash([4,3]);
 
- box(g,-30,-20,60,40,3);
+ rect(g,-29,-19,58,38,3);
  g.stroke();
+
  g.setLineDash([]);
 
- g.fillStyle="#f6ead7";
+ g.fillStyle="#fff1da";
  g.textAlign="center";
 
  if(ghost){
@@ -1434,35 +1868,64 @@ function token(g,u,x,y,scale=1,chosen=false,ghost=false){
  }
 
  g.font="bold 10px Arial";
- g.fillText(u.number+" д.",0,-9);
+ g.fillText(u.number,0,-9);
 
- g.lineWidth=1.7;
- g.strokeRect(-22,-5,28,15);
+ g.lineWidth=1.6;
 
- if(u.type==="T"){
+ if(u.type==="N"){
   g.beginPath();
-  g.ellipse(-8,2.5,10,5,0,0,Math.PI*2);
-  g.stroke();
+
+  g.moveTo(-23,1);
+  g.lineTo(5,1);
+  g.lineTo(0,9);
+  g.lineTo(-18,9);
+  g.closePath();
+
+  g.fill();
+
+  g.fillRect(-14,-5,9,6);
+  g.fillRect(-11,-10,2,6);
  }else{
-  g.beginPath();
-  g.moveTo(-22,-5);g.lineTo(6,10);
-  g.moveTo(6,-5);g.lineTo(-22,10);
-  g.stroke();
+  g.strokeRect(-22,-5,28,15);
+
+  if(u.type==="T"){
+   g.beginPath();
+   g.ellipse(-8,2.5,10,5,0,0,Math.PI*2);
+   g.stroke();
+  }else if(u.type==="A"){
+   g.beginPath();
+   g.arc(-8,2.5,4.4,0,Math.PI*2);
+   g.fill();
+  }else if(u.type==="J"){
+   g.beginPath();
+   g.moveTo(-20,8);
+   g.lineTo(-9,-3);
+   g.lineTo(4,8);
+   g.stroke();
+  }else{
+   g.beginPath();
+   g.moveTo(-22,-5);
+   g.lineTo(6,10);
+   g.moveTo(6,-5);
+   g.lineTo(-22,10);
+   g.stroke();
+  }
  }
 
  if(u.type==="G"){
-  g.fillStyle="#ffe28a";
-  g.font="13px Arial";
+  g.fillStyle="#ffe58a";
+  g.font="12px Arial";
   g.fillText("★",-8,7);
  }
 
  if(u.type==="R"){
   g.beginPath();
-  g.moveTo(-8,-5);g.lineTo(-8,10);
+  g.moveTo(-8,-5);
+  g.lineTo(-8,10);
   g.stroke();
  }
 
- if(u.type==="M"||u.type==="T"){
+ if(["T","M"].includes(u.type)){
   for(let i=0;i<3;i++){
    g.beginPath();
    g.arc(-18+i*10,13,2.1,0,Math.PI*2);
@@ -1470,42 +1933,50 @@ function token(g,u,x,y,scale=1,chosen=false,ghost=false){
   }
  }
 
- g.fillStyle="#fff4db";
- g.font="bold 17px Arial";
- g.fillText(u.hp,18,8);
+ g.fillStyle="#fff4dc";
+ g.font="bold 16px Arial";
+ g.fillText(u.hp,17,8);
 
- g.fillStyle="#291f19";
- g.fillRect(-25,16,50,3);
+ g.fillStyle="#241d17";
+ g.fillRect(-24,16,48,3);
 
- g.fillStyle=u.hp/u.max>.5?"#bada91":"#efab52";
- g.fillRect(-25,16,50*u.hp/u.max,3);
+ g.fillStyle=u.hp/u.max>.5?"#b8dc93":"#eead56";
+ g.fillRect(-24,16,48*u.hp/u.max,3);
 
  if(!u.side){
   for(let i=0;i<5;i++){
    g.fillStyle=i<u.food
-    ?u.food>=3?"#e9ce79":"#ef8851"
-    :"#4e4736";
+    ?u.food>=3?"#efd37c":"#eb8051"
+    :"#4a4335";
 
-   g.fillRect(-24+i*10,-29,8,4);
+   g.fillRect(-24+i*10,-28,8,4);
+  }
+
+  if(u.morale<40){
+   g.fillStyle="#f8bc61";
+   g.font="bold 16px Arial";
+   g.fillText("!",32,-15);
   }
 
   if(!u.supplied){
-   g.fillStyle="#81411c";
-   box(g,-33,22,66,13,2);
+   g.fillStyle="#80431f";
+   rect(g,-32,21,64,12,2);
    g.fill();
-   g.fillStyle="#ffe2ad";
+
+   g.fillStyle="#ffe2ac";
    g.font="bold 9px Arial";
-   g.fillText("ОКРУЖЕНИЕ",0,32);
+   g.fillText("ОКРУЖЕНИЕ",0,31);
   }
 
   if(u.id&&!linked(u)){
-   g.fillStyle=radioId===u.id?"#386b3e":"#7e201d";
-   box(g,-32,-44,64,13,2);
+   g.fillStyle=radioId===u.id?"#386b40":"#7c231f";
+
+   rect(g,-31,-42,62,12,2);
    g.fill();
 
-   g.fillStyle="#fff1d4";
+   g.fillStyle="#fff2d6";
    g.font="bold 9px Arial";
-   g.fillText(radioId===u.id?"РАДИО":"НЕТ СВЯЗИ",0,-34);
+   g.fillText(radioId===u.id?"РАДИО":"НЕТ СВЯЗИ",0,-33);
   }
  }
 
@@ -1515,42 +1986,251 @@ function token(g,u,x,y,scale=1,chosen=false,ghost=false){
 function slots(){
  const groups=new Map();
 
- for(const u of alive()){
+ for(const u of living()){
   if(u.side&&!visible(u))continue;
 
   const k=key(u.x,u.y);
 
   if(!groups.has(k))groups.set(k,[]);
+
   groups.get(k).push(u);
  }
 
- const list=[];
+ const result=[];
 
- for(const group of groups.values()){
-  group.forEach((u,i)=>{
+ for(const list of groups.values()){
+  list.forEach((u,i)=>{
    const p=center(u);
-   const count=group.length;
+   const n=list.length;
 
    let dx=0,dy=0,scale=1;
 
-   if(count===2){
-    dy=i===0?-22:22;
-    scale=.73;
+   if(n===2){
+    dy=i===0?-20:20;
+    scale=.7;
    }
 
-   if(count>=3){
-    const cols=count<=4?2:3;
-    const rows=Math.ceil(count/cols);
-    dx=(i%cols-(cols-1)/2)*(94/cols);
-    dy=(Math.floor(i/cols)-(rows-1)/2)*(86/rows);
-    scale=Math.min(.63,1.34/cols,1.5/rows);
+   if(n>=3){
+    const cols=n<=4?2:3;
+    const rows=Math.ceil(n/cols);
+
+    dx=(i%cols-(cols-1)/2)*(88/cols);
+    dy=(Math.floor(i/cols)-(rows-1)/2)*(81/rows);
+
+    scale=Math.min(.61,1.3/cols,1.4/rows);
    }
 
-   list.push({u,x:p.x+dx,y:p.y+dy,scale});
+   result.push({
+    u,x:p.x+dx,y:p.y+dy,scale
+   });
   });
  }
 
- return list;
+ return result;
+}
+
+/* Фронт */
+
+function drawFront(){
+ for(const p of all){
+  const s=owner[p.y][p.x];
+
+  if(showFront&&!water(p)){
+   ctx.fillStyle=s?"#25558927":"#b3342522";
+   ctx.fillRect(p.x*S,p.y*S,S,S);
+  }
+
+  if(showSupply&&!water(p)){
+   const has=supplies[0].has(key(p.x,p.y));
+
+   ctx.fillStyle=s===0
+    ?has?"#75bc4c57":"#e28a2b73"
+    :"#27374b43";
+
+   ctx.fillRect(p.x*S,p.y*S,S,S);
+  }
+
+  if(!visible(p)){
+   ctx.fillStyle="#17242f43";
+   ctx.fillRect(p.x*S,p.y*S,S,S);
+  }
+ }
+
+ if(!showFront)return;
+
+ function border(x1,y1,x2,y2,s,vertical){
+  ctx.save();
+  ctx.lineCap="round";
+
+  function stroke(color,width,dx,dy){
+   ctx.strokeStyle=color;
+   ctx.lineWidth=width;
+
+   ctx.beginPath();
+   ctx.moveTo(x1+dx,y1+dy);
+   ctx.lineTo(x2+dx,y2+dy);
+   ctx.stroke();
+  }
+
+  stroke("#292e25a8",8,0,0);
+
+  stroke(s?"#507da7":"#c24b39",
+   3,vertical?-1.6:0,vertical?0:-1.6);
+
+  stroke(s?"#c24b39":"#507da7",
+   3,vertical?1.6:0,vertical?0:1.6);
+
+  ctx.restore();
+ }
+
+ for(const p of all){
+  if(water(p))continue;
+
+  const {x,y}=p;
+  const s=owner[y][x];
+
+  if(x<W-1&&s!==owner[y][x+1]){
+   border((x+1)*S,y*S,(x+1)*S,(y+1)*S,s,true);
+  }
+
+  if(y<H-1&&s!==owner[y+1][x]){
+   border(x*S,(y+1)*S,(x+1)*S,(y+1)*S,s,false);
+  }
+ }
+}
+
+function drawObjectives(time){
+ for(const o of objectives){
+  const p=center(o);
+
+  ctx.save();
+
+  ctx.strokeStyle=o.special?"#ffbc59":"#ffe399";
+  ctx.lineWidth=o.special?3:2;
+  ctx.setLineDash([6,5]);
+
+  ctx.strokeRect(p.x-45,p.y-45,90,90);
+  ctx.setLineDash([]);
+
+  ctx.strokeStyle="#40362a";
+  ctx.lineWidth=2;
+
+  ctx.beginPath();
+  ctx.moveTo(p.x-38,p.y-13);
+  ctx.lineTo(p.x-38,p.y-43);
+  ctx.stroke();
+
+  ctx.fillStyle=o.owner?"#365775":"#a23b2e";
+
+  ctx.beginPath();
+  ctx.moveTo(p.x-38,p.y-43);
+  ctx.lineTo(p.x-15,p.y-40+Math.sin(time*.005)*2);
+  ctx.lineTo(p.x-17,p.y-28);
+  ctx.lineTo(p.x-38,p.y-30);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.font="bold 12px Georgia";
+  ctx.textAlign="center";
+
+  const w=ctx.measureText(o.name).width+13;
+
+  ctx.fillStyle="#202b23e8";
+
+  rect(ctx,p.x-w/2,p.y+31,w,17,3);
+  ctx.fill();
+
+  ctx.fillStyle="#f5dfa6";
+
+  ctx.fillText(o.name,p.x,p.y+44);
+
+  ctx.restore();
+ }
+}
+
+/* Кабели и штаб */
+
+function drawWires(){
+ if(!wires)return;
+
+ for(const u of ours()){
+  const c=cables.get(u.id);
+
+  if(!c)continue;
+
+  const offset=((u.id%7)-3)*1.8;
+
+  for(let i=1;i<c.path.length;i++){
+   const a=center(c.path[i-1]);
+   const b=center(c.path[i]);
+
+   const bad=c.cut&&i>=c.cut.index;
+
+   ctx.save();
+
+   ctx.strokeStyle=bad?"#a32a24":"#24251ed0";
+   ctx.lineWidth=bad?2.5:1.6;
+
+   if(bad)ctx.setLineDash([6,5]);
+
+   ctx.beginPath();
+   ctx.moveTo(a.x+offset,a.y+offset);
+
+   ctx.quadraticCurveTo(
+    (a.x+b.x)/2+offset+5,
+    (a.y+b.y)/2+offset+5,
+    b.x+offset,b.y+offset
+   );
+
+   ctx.stroke();
+   ctx.restore();
+  }
+ }
+}
+
+function drawHQ(){
+ const p=center(HQ);
+
+ ctx.save();
+
+ ctx.fillStyle="#483e28";
+ ctx.strokeStyle="#ebd392";
+ ctx.lineWidth=2;
+
+ rect(ctx,p.x-37,p.y+17,74,28);
+ ctx.fill();
+ ctx.stroke();
+
+ ctx.fillStyle="#f1d695";
+ ctx.font="bold 13px Georgia";
+ ctx.textAlign="center";
+ ctx.fillText("★ ШТАБ",p.x,p.y+36);
+
+ ctx.restore();
+
+ for(const c of cables.values()){
+  if(!c.cut)continue;
+
+  const q=center(c.cut);
+
+  ctx.save();
+
+  ctx.fillStyle="#8d241e";
+  ctx.strokeStyle="#ffdfa9";
+  ctx.lineWidth=2;
+
+  ctx.beginPath();
+  ctx.arc(q.x+30,q.y-29,12,0,Math.PI*2);
+  ctx.fill();ctx.stroke();
+
+  ctx.fillStyle="#fff0d2";
+  ctx.font="bold 18px Arial";
+  ctx.textAlign="center";
+
+  ctx.fillText("×",q.x+30,q.y-23);
+
+  ctx.restore();
+ }
 }
 
 function arrow(a,b,color){
@@ -1558,8 +2238,8 @@ function arrow(a,b,color){
 
  const angle=Math.atan2(b.y-a.y,b.x-a.x);
 
- const x=b.x-Math.cos(angle)*20;
- const y=b.y-Math.sin(angle)*20;
+ const x=b.x-Math.cos(angle)*17;
+ const y=b.y-Math.sin(angle)*17;
 
  ctx.save();
 
@@ -1578,20 +2258,24 @@ function arrow(a,b,color){
 
  ctx.beginPath();
  ctx.moveTo(x+Math.cos(angle)*10,y+Math.sin(angle)*10);
- ctx.lineTo(x+Math.cos(angle+2.5)*14,y+Math.sin(angle+2.5)*14);
- ctx.lineTo(x+Math.cos(angle-2.5)*14,y+Math.sin(angle-2.5)*14);
+ ctx.lineTo(x+Math.cos(angle+2.5)*13,y+Math.sin(angle+2.5)*13);
+ ctx.lineTo(x+Math.cos(angle-2.5)*13,y+Math.sin(angle-2.5)*13);
  ctx.closePath();
  ctx.fill();
 
  ctx.restore();
 }
 
-function floating(x,y,text,color="#ffe7ab"){
+/* Визуальные эффекты */
+
+function floating(x,y,text,color="#ffe7a7"){
  texts.push({x,y,text,color,life:1});
 }
 
 function explosion(x,y,big=false){
- for(let i=0;i<(big?50:25);i++){
+ boom();
+
+ for(let i=0;i<(big?55:24);i++){
   const a=Math.random()*Math.PI*2;
   const speed=Math.random()*(big?5:3);
 
@@ -1601,13 +2285,13 @@ function explosion(x,y,big=false){
    vy:Math.sin(a)*speed,
    life:1,
    r:4+Math.random()*(big?12:7),
-   color:["#ffdd73","#ef9736","#a44122","#39322b"][i%4]
+   color:["#ffdf78","#ed8e31","#ad4224","#38322a"][i%4]
   });
  }
 
  for(let i=0;i<(big?12:5);i++){
   smokes.push({
-   x:x+Math.random()*30-15,
+   x:x+Math.random()*28-14,
    y:y+Math.random()*15,
    r:7+Math.random()*12,
    life:1
@@ -1615,18 +2299,19 @@ function explosion(x,y,big=false){
  }
 }
 
-function planeSprite(x,y,scale){
+function planeSprite(x,y,s,side){
  ctx.save();
+
  ctx.translate(x,y);
- ctx.scale(scale,scale);
+ ctx.scale(side?-s:s,s);
 
  ctx.shadowColor="#0008";
  ctx.shadowBlur=7;
  ctx.shadowOffsetY=10;
 
- ctx.fillStyle="#55614b";
- ctx.strokeStyle="#303b2d";
- ctx.lineWidth=1.6;
+ ctx.fillStyle=side?"#606a72":"#55614b";
+ ctx.strokeStyle="#2d382f";
+ ctx.lineWidth=1.5;
 
  const points=[
   [35,0],[24,-5],[5,-6],[-5,-40],
@@ -1645,79 +2330,140 @@ function planeSprite(x,y,scale){
  });
 
  ctx.closePath();
- ctx.fill();ctx.stroke();
+ ctx.fill();
+ ctx.stroke();
 
  ctx.shadowColor="transparent";
 
  for(const dy of [-17,17]){
-  ctx.fillStyle="#333d32";
-  box(ctx,-8,dy-4,21,8,3);
+  ctx.fillStyle="#333d34";
+
+  rect(ctx,-8,dy-4,21,8,3);
   ctx.fill();
 
-  ctx.strokeStyle="#e9e6c7aa";
+  ctx.strokeStyle="#e9e5ceaa";
+
   ctx.beginPath();
   ctx.moveTo(14,dy-10);
   ctx.lineTo(14,dy+10);
   ctx.stroke();
  }
 
- ctx.fillStyle="#c14434";
+ ctx.fillStyle=side?"#c4d5e4":"#bc4032";
  ctx.font="bold 11px Arial";
  ctx.textAlign="center";
- ctx.fillText("★",-9,-24);
- ctx.fillText("★",-9,31);
+
+ ctx.fillText(side?"◆":"★",-9,-24);
+ ctx.fillText(side?"◆":"★",-9,31);
 
  ctx.restore();
 }
+
+function targetMark(p,color,time){
+ const c=center(p);
+
+ ctx.save();
+
+ ctx.translate(c.x,c.y);
+ ctx.rotate(time*.0007);
+ ctx.strokeStyle=color;
+ ctx.lineWidth=2.6;
+
+ for(const r of [20,35]){
+  ctx.beginPath();
+  ctx.arc(0,0,r,0,Math.PI*2);
+  ctx.stroke();
+ }
+
+ for(let i=0;i<4;i++){
+  ctx.rotate(Math.PI/2);
+
+  ctx.beginPath();
+  ctx.moveTo(0,25);
+  ctx.lineTo(0,45);
+  ctx.stroke();
+ }
+
+ ctx.restore();
+}
+
+/* Основной цикл отрисовки */
 
 function draw(time){
  const dt=Math.min(50,time-lastTime||16);
  lastTime=time;
 
  ctx.drawImage(background,0,0);
- drawFront(time);
- drawCableLines();
 
- for(const o of objectives)drawObjective(o,time);
+ drawFront();
+ drawWires();
+ drawObjectives(time);
 
- drawHQ();
+ if(phase==="planning"&&selected&&controllable(selected)){
+  let points=[];
 
- if(phase==="planning"&&selected&&controllable(selected)&&!mode){
-  for(const p of around(selected,TYPES[selected.type].move)){
-   ctx.fillStyle="#ffe99b27";
-   ctx.fillRect(p.x*S+3,p.y*S+3,104,104);
-   ctx.strokeStyle="#ffe49b6b";
-   ctx.lineWidth=1.3;
-   ctx.strokeRect(p.x*S+3,p.y*S+3,104,104);
+  if(mode==="fire"){
+   points=near(selected,TYPES[selected.type].range||0);
+  }else if(!mode){
+   points=reachable(selected).map(o=>o.p);
+  }
+
+  for(const p of points){
+   ctx.fillStyle=mode==="fire"?"#ed8b542b":"#ffe89829";
+   ctx.fillRect(p.x*S+3,p.y*S+3,94,94);
+
+   ctx.strokeStyle=mode==="fire"?"#ef9a647d":"#ffe69b68";
+   ctx.lineWidth=1.4;
+   ctx.strokeRect(p.x*S+3,p.y*S+3,94,94);
   }
  }
 
  if(hover&&phase==="planning"){
-  ctx.strokeStyle="#fff0bdab";
+  ctx.strokeStyle="#fff1c5ac";
   ctx.lineWidth=2;
 
   if(mode==="scout"){
-   ctx.fillStyle="#d6edff32";
-   ctx.fillRect((hover.x-1)*S,(hover.y-1)*S,330,330);
-   ctx.strokeRect((hover.x-1)*S,(hover.y-1)*S,330,330);
+   ctx.fillStyle="#d8eeff33";
+   ctx.fillRect((hover.x-1)*S,(hover.y-1)*S,300,300);
+   ctx.strokeRect((hover.x-1)*S,(hover.y-1)*S,300,300);
   }else{
-   ctx.strokeRect(hover.x*S+4,hover.y*S+4,102,102);
+   ctx.strokeRect(hover.x*S+4,hover.y*S+4,92,92);
   }
  }
 
  if(recon){
   ctx.save();
   ctx.setLineDash([7,6]);
-  ctx.strokeStyle="#e3f5db";
+
+  ctx.strokeStyle="#e0f5dd";
   ctx.lineWidth=2;
-  ctx.strokeRect((recon.x-1)*S+3,(recon.y-1)*S+3,324,324);
+
+  ctx.strokeRect((recon.x-1)*S+3,(recon.y-1)*S+3,294,294);
   ctx.restore();
  }
 
  if(phase==="planning"){
-  for(const [id,p] of orders){
+  for(const [id,path] of orders){
    const u=unit(id);
-   if(u)arrow(center(u),center(p),"#ffe38c");
+
+   if(!u||!path.length)continue;
+
+   let previous=center(u);
+
+   for(const step of path){
+    const next=center(step);
+    arrow(previous,next,"#ffe28a");
+    previous=next;
+   }
+  }
+
+  for(const [id,p] of fireOrders){
+   const u=unit(id);
+
+   if(u){
+    arrow(center(u),center(p),"#ffab65");
+    targetMark(p,"#ffac64",time);
+   }
   }
  }
 
@@ -1728,6 +2474,7 @@ function draw(time){
   if(visible(m))continue;
 
   const p=center(m);
+
   token(ctx,m,p.x,p.y,1,false,true);
  }
 
@@ -1737,14 +2484,16 @@ function draw(time){
 
   for(const m of movement.moves){
    if(!m.revealed)continue;
-   const a=center(m.from),b=center(m.to);
 
-   token(ctx,m.u,
-    a.x+(b.x-a.x)*ease,
-    a.y+(b.y-a.y)*ease+
-     (same(m.from,m.to)?0:Math.sin(time*.025)*2),
-    .95
-   );
+   const a=center(m.from);
+   const b=center(m.to);
+
+   const x=a.x+(b.x-a.x)*ease;
+   const y=a.y+(b.y-a.y)*ease;
+
+   token(ctx,m.u,x,
+    y+(same(m.from,m.to)?0:Math.sin(time*.025)*2),
+    .94);
   }
  }else{
   for(const s of slots()){
@@ -1755,63 +2504,54 @@ function draw(time){
  }
 
  if(drag?.active){
-  arrow(center(drag.u),{x:drag.px,y:drag.py},"#fae69c");
+  arrow(center(drag.u),{x:drag.px,y:drag.py},"#ffe293");
   token(ctx,drag.u,drag.px,drag.py,1,true);
  }
 
- drawCableDamage();
+ drawHQ();
 
  if(bombTarget){
-  const p=center(bombTarget);
-
-  ctx.save();
-  ctx.translate(p.x,p.y);
-  ctx.rotate(time*.0007);
-
-  ctx.strokeStyle="#ffdc77";
-  ctx.lineWidth=3;
-
-  for(const r of [23,40]){
-   ctx.beginPath();
-   ctx.arc(0,0,r,0,Math.PI*2);
-   ctx.stroke();
-  }
-
-  for(let i=0;i<4;i++){
-   ctx.rotate(Math.PI/2);
-   ctx.beginPath();
-   ctx.moveTo(0,30);
-   ctx.lineTo(0,51);
-   ctx.stroke();
-  }
-
-  ctx.restore();
+  targetMark(bombTarget,"#ffdf78",time);
  }
 
  if(plane){
-  const k=(time-plane.start)/2200;
-  const x=plane.target.x+(k-.5)*2500;
-  const y=plane.target.y;
+  const k=(time-plane.start)/1800;
 
-  planeSprite(x,y,1);
-  planeSprite(x-65,y-60,.87);
-  planeSprite(x-65,y+60,.87);
+  const x=plane.target.x+(k-.5)*2650*(plane.side?-1:1);
+  const y=plane.target.y;
+  const offset=plane.side?65:-65;
+
+  planeSprite(x,y,1,plane.side);
+  planeSprite(x+offset,y-57,.86,plane.side);
+  planeSprite(x+offset,y+57,.86,plane.side);
  }
 
- for(const p of smokes){
-  p.life-=dt/3700;
-  p.y-=dt*.012;
-  p.x+=dt*.003;
-  p.r+=dt*.004;
+ for(const sh of shells){
+  const k=clamp((time-sh.start)/500,0,1);
 
-  ctx.fillStyle=`rgba(43,42,38,${Math.max(0,p.life*.42)})`;
+  const x=sh.a.x+(sh.b.x-sh.a.x)*k;
+  const y=sh.a.y+(sh.b.y-sh.a.y)*k-Math.sin(k*Math.PI)*45;
 
+  ctx.fillStyle="#ffe19c";
   ctx.beginPath();
-  ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+  ctx.arc(x,y,4,0,Math.PI*2);
   ctx.fill();
  }
 
- smokes=smokes.filter(p=>p.life>0);
+ for(const s of smokes){
+  s.life-=dt/3500;
+  s.y-=dt*.012;
+  s.x+=dt*.003;
+  s.r+=dt*.004;
+
+  ctx.fillStyle=`rgba(43,42,38,${Math.max(0,s.life*.44)})`;
+
+  ctx.beginPath();
+  ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+  ctx.fill();
+ }
+
+ smokes=smokes.filter(s=>s.life>0);
 
  for(const p of particles){
   p.x+=p.vx*dt/16;
@@ -1820,12 +2560,14 @@ function draw(time){
 
   ctx.globalAlpha=Math.max(0,p.life);
   ctx.fillStyle=p.color;
+
   ctx.beginPath();
   ctx.arc(p.x,p.y,p.r*Math.max(.1,p.life),0,Math.PI*2);
   ctx.fill();
  }
 
  particles=particles.filter(p=>p.life>0);
+
  ctx.globalAlpha=1;
 
  for(const t of texts){
@@ -1833,10 +2575,12 @@ function draw(time){
   t.y-=dt*.023;
 
   ctx.globalAlpha=clamp(t.life*2,0,1);
+
   ctx.textAlign="center";
-  ctx.font="bold 18px Arial";
+  ctx.font="bold 17px Arial";
   ctx.lineWidth=4;
-  ctx.strokeStyle="#191916";
+  ctx.strokeStyle="#181813";
+
   ctx.strokeText(t.text,t.x,t.y);
   ctx.fillStyle=t.color;
   ctx.fillText(t.text,t.x,t.y);
@@ -1848,17 +2592,43 @@ function draw(time){
  requestAnimationFrame(draw);
 }
 
-/* =========================================
+/* ==========================================
    ИНТЕРФЕЙС
-========================================= */
+========================================== */
+
+function missionText(){
+ const o=objectives[1];
+
+ if(L.type==="hold"){
+  return "Удержите не менее двух ключевых позиций к концу сражения.";
+ }
+
+ if(L.type==="capture"){
+  return "Захватите все три населённых пункта до окончания операции.";
+ }
+
+ if(L.type==="relief"){
+  return "Восстановите снабжение города «"+o.name+
+   "» и сохраняйте его два хода подряд. Прогресс: "+streak+" / 2.";
+ }
+
+ return "Прервите снабжение города «"+o.name+
+  "» на два хода или займите его. Прогресс: "+streak+" / 2.";
+}
+
+function bar(value,color){
+ return `<div class="bar">
+  <div style="width:${clamp(value,0,100)}%;background:${color}"></div>
+ </div>`;
+}
 
 function updateCampaign(){
  $("campaignStats").textContent=campaign
   ?"Побед: "+campaign.wins+" • Поражений: "+campaign.losses
-  :"Отдельное сражение • 11 операций";
+  :"Отдельное сражение • 15 операций";
 
  if(!campaign){
-  $("campaignTrack").innerHTML="";
+  $("track").innerHTML="";
   return;
  }
 
@@ -1867,72 +2637,94 @@ function updateCampaign(){
  for(let i=0;i<missions.length;i++){
   const cls=i===level?"current":i>level?"enemy":"";
 
-  html+=`<div class="${cls}" title="${missions[i][0]}">
-   ${i===level?"★":i+1}
-  </div>`;
+  html+=`<div class="${cls}" title="${missions[i].title}">
+    ${i===level?"★":i+1}
+   </div>`;
  }
 
  html+='</div><div class="flex between small">'+
   '<span>← Наш тыл</span><span>Фронт '+(level+1)+
-  ' / 11</span><span>Тыл врага →</span></div>';
+  ' / 15</span><span>Тыл противника →</span></div>';
 
- $("campaignTrack").innerHTML=html;
+ $("track").innerHTML=html;
 }
 
 function updateUI(){
  const ready=phase==="planning";
 
- $("turn").textContent="Ход "+turn+" / "+mission[1];
+ $("turn").textContent="Ход "+turn+" / "+L.turns;
 
- const held=objectives.filter(o=>!o.owner).length;
- const cut=ours().filter(u=>!linked(u)).length;
+ const held=objectives.filter(o=>o.owner===0).length;
  const isolated=ours().filter(u=>!u.supplied).length;
+ const disconnected=ours().filter(u=>!linked(u)).length;
+ const total=ours().reduce((n,u)=>n+personnel(u),0);
+ const average=ours().length
+  ?Math.round(ours().reduce((n,u)=>n+u.morale,0)/ours().length)
+  :0;
 
- $("stats").innerHTML=`
-  <div class="row"><span>Наши дивизии</span><b>${ours().length}</b></div>
-  <div class="row"><span>Обнаружено врагов</span><b>${enemy().filter(u=>visible(u)).length}</b></div>
-  <div class="row"><span>Ключевые позиции</span><b class="${held>=2?"green":"red"}">${held} / 3</b></div>
-  <div class="row"><span>☎ Без связи</span><b class="${cut?"red":"green"}">${cut}</b></div>
-  <div class="row"><span>🍞 В окружении</span><b class="${isolated?"red":"green"}">${isolated}</b></div>
-  <div class="row"><span>Наши потери</span><b>${losses[0]}</b></div>
+ $("mission").innerHTML=`
+  <b class="gold">⚑ ${taskNames[L.type].toUpperCase()}:</b>
+  ${missionText()}
  `;
 
- $("phase").textContent=ready?"ШТАБ • ПЛАНИРОВАНИЕ":
-  phase==="finished"?"ОПЕРАЦИЯ ЗАВЕРШЕНА":"ИСПОЛНЕНИЕ ПРИКАЗОВ";
+ $("stats").innerHTML=`
+  <div class="row"><span>Соединения</span><b>${ours().length}</b></div>
+  <div class="row"><span>Личный состав</span><b>${number(total)}</b></div>
+  <div class="row"><span>Средняя мораль</span><b class="${average<45?"red":"green"}">${average}%</b></div>
+  <div class="row"><span>Враг в поле зрения</span><b>${enemy().filter(u=>visible(u)).length}</b></div>
+  <div class="row"><span>Ключевые позиции</span><b>${held} / 3</b></div>
+  <div class="row"><span>☎ Нет связи</span><b class="${disconnected?"red":"green"}">${disconnected}</b></div>
+  <div class="row"><span>🍞 Окружение</span><b class="${isolated?"red":"green"}">${isolated}</b></div>
+  <div class="row"><span>Потери людей</span><b class="red">${number(casualties[0])}</b></div>
+ `;
+
+ $("phase").textContent=ready
+  ?"ШТАБ • ПЛАНИРОВАНИЕ"
+  :phase==="finished"?"ОПЕРАЦИЯ ЗАВЕРШЕНА":"ИСПОЛНЕНИЕ ПРИКАЗОВ";
 
  $("status").textContent=ready
-  ?"🔒 Приказы противника уже зафиксированы. Его план скрыт."
-  :"Ожидайте завершения боевых действий.";
+  ?"🔒 Вражеские приказы и цели авиации уже зафиксированы."
+  :"Проводится исполнение приказов…";
 
  $("end").disabled=!ready;
 
  $("end").textContent=ready
-  ?"ЗАВЕРШИТЬ ХОД →"
-  :"ИСПОЛНЕНИЕ…";
+  ?"ЗАВЕРШИТЬ ХОД →":"ИСПОЛНЕНИЕ…";
 
- $("cancel").disabled=!ready||(!orders.size&&!bombTarget);
+ $("cancel").disabled=!ready||
+  (!orders.size&&!fireOrders.size&&!bombTarget);
 
  $("scout").disabled=!ready||scouted;
  $("scout").classList.toggle("active",mode==="scout");
 
  $("scout").textContent=scouted
-  ?"✓ Разведка проведена"
-  :mode==="scout"?"Выберите район":"✈ Воздушная разведка";
+  ?"✓ Разведано"
+  :mode==="scout"?"Выберите район":"✈ Разведка";
 
  $("bomb").disabled=!ready||turn<bombReady;
  $("bomb").classList.toggle("active",mode==="bomb");
 
  $("bomb").textContent=turn<bombReady
-  ?"✈ Авиация через "+(bombReady-turn)+" ход."
-  :bombTarget?"× Отменить авиаудар"
-  :mode==="bomb"?"◎ Выберите цель":"✈ Бомбардировка Пе-2";
+  ?"✈ Через "+(bombReady-turn)+" ход."
+  :bombTarget?"× Авиаудар"
+  :mode==="bomb"?"◎ Цель":"✈ Бомбардировка";
+
+ $("fire").disabled=!ready||!selected||
+  !TYPES[selected.type].range||!controllable(selected);
+
+ $("fire").classList.toggle("active",mode==="fire");
+
+ $("fire").textContent=selected&&fireOrders.has(selected.id)
+  ?"× Обстрел":"◉ Обстрел";
 
  $("radio").disabled=!ready||turn<radioReady||
   !selected||linked(selected);
 
  $("radio").textContent=turn<radioReady
-  ?"📻 Радио через "+(radioReady-turn)+" ход."
-  :"📻 Аварийная связь";
+  ?"📻 Через "+(radioReady-turn)+" ход."
+  :"📻 Радио";
+
+ $("deselect").disabled=!ready;
 
  $("level").disabled=!ready||!!campaign;
  $("restart").disabled=!ready;
@@ -1943,37 +2735,49 @@ function updateUI(){
  if(selected&&selected.hp>0){
   const u=selected;
   const t=TYPES[u.type];
-  const destination=orders.get(u.id);
-  const terrain=TERRAIN[ground(u)];
-  const cutPoint=cables.get(u.id)?.cut;
+  const path=orders.get(u.id);
+  const cut=cables.get(u.id)?.cut;
+  const fire=fireOrders.get(u.id);
 
   $("info").innerHTML=`
-   <b class="gold">${u.number}-я ${t.name.toLowerCase()}</b><br>
-   Боеспособность: ${u.hp} / ${u.max}
-   <div class="bar"><div style="width:${100*u.hp/u.max}%;background:#92b97a"></div></div>
+   <b class="gold">${u.number}. ${t.name}</b><br>
+   <span class="gold">${stars(u)}</span><br>
+   Личный состав: ${number(personnel(u))} / ${number(t.men)}
+   ${bar(100*u.hp/u.max,"#93b87a")}
+   Боеспособность: ${u.hp} / ${u.max}<br>
+   Мораль: ${Math.round(u.morale)}% — ${moraleName(u)}
+   ${bar(u.morale,u.morale<40?"#da7855":"#94bbaa")}
    🍞 Продовольствие: ${u.food} / 5
-   <div class="bar"><div style="width:${20*u.food}%;background:${u.food>=3?"#dbc277":"#dc784d"}"></div></div>
+   ${bar(20*u.food,u.food>=3?"#dfc478":"#e08258")}
    <span class="${u.supplied?"green":"red"}">
-   ${u.supplied?"Снабжение поступает":"Дивизия в окружении"}</span><br>
-   Подвижность: ${t.move} кл. • Обзор: ${t.sight}<br>
-   Окопы: +${u.fort*10}%<br>
-   ${terrain.name}: +${Math.round(terrain.def*100)}%<br>
+    ${u.supplied?"Снабжение поступает":"Нет снабжения"}
+   </span><br>
+   Подвижность: ${t.move} • Обзор: ${t.sight}<br>
+   ${t.range?"Дальность обстрела: "+t.range+"<br>":""}
+   Укрепления: +${u.fort*10}%<br>
+   Сражений: ${u.battles} • Побед: ${u.wins}<br>
    <span class="${controllable(u)?"green":"red"}">
-   ${linked(u)?"☎ Связь установлена":
-    radioId===u.id?"📻 Управление по радио":
-    "☎ Обрыв: "+coord(cutPoint)}</span><br>
-   Приказ: ${destination?coord(destination):"Удерживать позицию"}
+    ${u.type==="N"?"Корабельная радиосвязь":
+    linked(u)?"☎ Связь в норме":
+    radioId===u.id?"📻 Аварийное радио":
+    "☎ Обрыв: "+coord(cut)}
+   </span><br>
+   Приказ: ${
+    fire?"Обстрел "+coord(fire):
+    path?.length?"Движение "+coord(path[path.length-1]):
+    "Удерживать позицию"
+   }
   `;
  }else{
-  $("info").textContent="Выберите свою дивизию на карте.";
+  $("info").textContent="Выберите своё соединение на карте.";
  }
 
  updateCampaign();
 }
 
-/* =========================================
-   УПРАВЛЕНИЕ
-========================================= */
+/* ==========================================
+   ДЕЙСТВИЯ ИГРОКА
+========================================== */
 
 function pointer(e){
  const r=canvas.getBoundingClientRect();
@@ -1988,11 +2792,11 @@ function pointer(e){
  };
 }
 
-function atPointer(p){
+function unitAt(p){
  return slots().find(s=>
   !s.u.side&&
-  Math.abs(p.px-s.x)<35*s.scale&&
-  Math.abs(p.py-s.y)<27*s.scale
+  Math.abs(p.px-s.x)<34*s.scale&&
+  Math.abs(p.py-s.y)<26*s.scale
  )?.u;
 }
 
@@ -2000,24 +2804,31 @@ function issue(u,p){
  if(!inside(p.x,p.y))return;
 
  if(!controllable(u)){
-  hint("Связь потеряна. Используйте радио или восстановите кабель.");
+  hint("Нет связи. Используйте аварийное радио.");
   return;
  }
 
- if(dist(u,p)>TYPES[u.type].move){
-  hint("Дивизия не может пройти такое расстояние за один ход.");
+ const choice=reachable(u).find(o=>same(o.p,p));
+
+ if(!choice){
+  hint("Клетка недоступна из-за рельефа или дальности движения.");
   return;
  }
 
- if(same(u,p))orders.delete(u.id);
- else orders.set(u.id,pos(p));
+ fireOrders.delete(u.id);
 
- hint("Приказ принят. Назначено перемещений: "+orders.size+".");
+ if(!choice.path.length)orders.delete(u.id);
+ else orders.set(u.id,choice.path);
+
+ tone(420,.1);
+
+ hint("Приказ принят. Перемещений: "+orders.size+".");
+
  updateUI();
 }
 
 canvas.addEventListener("pointerdown",e=>{
- if(phase!=="planning")return;
+ if(phase!=="planning"||e.button===2)return;
 
  const p=pointer(e);
 
@@ -2032,11 +2843,13 @@ canvas.addEventListener("pointerdown",e=>{
 
   updateIntel();
 
-  const count=enemy().filter(u=>dist(u,p)<=1).length;
+  const n=enemy().filter(u=>dist(u,p)<=1).length;
 
-  log("Разведка: обнаружено дивизий — "+count+".","#a9cde0");
-  hint("Разведка завершена. Обнаружено дивизий: "+count+".");
+  log("Воздушная разведка: обнаружено соединений — "+n+".","#abd0e0");
 
+  hint("Разведка завершена. Обнаружено: "+n+".");
+
+  tone(570,.16);
   updateUI();
   return;
  }
@@ -2044,12 +2857,34 @@ canvas.addEventListener("pointerdown",e=>{
  if(mode==="bomb"){
   bombTarget=pos(p);
   mode="";
-  hint("Цель авиаудара: "+coord(p)+". Возможно поражение своих войск.");
+
+  hint("Назначен авиаудар по клетке "+coord(p)+
+   ". Возможно поражение своих войск.");
+
   updateUI();
   return;
  }
 
- const u=atPointer(p);
+ if(mode==="fire"&&selected){
+  const range=TYPES[selected.type].range;
+
+  if(!range||dist(selected,p)>range||same(selected,p)){
+   hint("Цель вне допустимой дальности обстрела.");
+   return;
+  }
+
+  fireOrders.set(selected.id,pos(p));
+  orders.delete(selected.id);
+
+  mode="";
+
+  hint("Обстрел назначен: "+coord(p)+".");
+
+  updateUI();
+  return;
+ }
+
+ const u=unitAt(p);
 
  if(u){
   selected=u;
@@ -2061,7 +2896,7 @@ canvas.addEventListener("pointerdown",e=>{
     active:false
    };
   }else{
-   hint("Нет связи с дивизией. Выберите аварийную радиосвязь.");
+   hint("Телефонная связь прервана.");
   }
  }else if(selected){
   issue(selected,p);
@@ -2084,12 +2919,13 @@ canvas.addEventListener("pointermove",e=>{
   }
  }
 
- if(phase==="planning"&&hover&&!drag&&!mode){
+ if(hover&&phase==="planning"&&!drag&&!mode){
   const t=TERRAIN[ground(p)];
 
   hint(coord(p)+" • "+t.name+
    " • Оборона +"+Math.round(t.def*100)+"%"+
-   (owner[p.y][p.x]===0?" • Наша территория":" • Территория противника")+
+   (water(p)?"":owner[p.y][p.x]===0
+    ?" • Наша территория":" • Территория противника")+
    (visible(p)?" • Наблюдается":" • Туман войны"));
  }
 });
@@ -2110,11 +2946,14 @@ canvas.addEventListener("contextmenu",e=>{
 
  if(phase!=="planning")return;
 
- if(selected)orders.delete(selected.id);
+ if(selected){
+  orders.delete(selected.id);
+  fireOrders.delete(selected.id);
+ }
 
  selected=null;
- drag=null;
  mode="";
+ drag=null;
 
  updateUI();
 });
@@ -2123,7 +2962,8 @@ $("scout").onclick=()=>{
  mode=mode==="scout"?"":"scout";
  drag=null;
 
- hint("Выберите участок 3 × 3 клетки для воздушной разведки.");
+ hint("Выберите район 3 × 3 клетки для разведки.");
+
  updateUI();
 };
 
@@ -2131,10 +2971,25 @@ $("bomb").onclick=()=>{
  if(bombTarget){
   bombTarget=null;
   mode="";
-  hint("Бомбардировка отменена.");
+  hint("Приказ авиации отменён.");
  }else{
   mode=mode==="bomb"?"":"bomb";
-  hint("Выберите цель. Авиаудар произойдёт после движения дивизий.");
+  hint("Выберите цель авиаудара после перемещения войск.");
+ }
+
+ updateUI();
+};
+
+$("fire").onclick=()=>{
+ if(!selected)return;
+
+ if(fireOrders.has(selected.id)){
+  fireOrders.delete(selected.id);
+  mode="";
+  hint("Приказ на обстрел отменён.");
+ }else{
+  mode=mode==="fire"?"":"fire";
+  hint("Выберите цель обстрела.");
  }
 
  updateUI();
@@ -2146,20 +3001,31 @@ $("radio").onclick=()=>{
  radioId=selected.id;
  radioReady=turn+3;
 
- log("📻 Установлена аварийная связь с "+selected.number+"-й дивизией.");
- hint("Дивизия доступна для управления до конца этого хода.");
+ log("📻 Временная радиосвязь с "+selected.number+"-м соединением.");
 
+ hint("Управление восстановлено до конца текущего хода.");
+
+ tone(600,.2);
  updateUI();
 };
 
 $("cancel").onclick=()=>{
  orders.clear();
+ fireOrders.clear();
  bombTarget=null;
  drag=null;
- mode="";
  selected=null;
+ mode="";
 
- hint("Приказы на передвижение и авиаудар отменены.");
+ hint("Приказы на движение и обстрел отменены.");
+
+ updateUI();
+};
+
+$("deselect").onclick=()=>{
+ selected=null;
+ drag=null;
+ mode="";
  updateUI();
 };
 
@@ -2175,32 +3041,33 @@ $("front").onclick=()=>{
 
 $("supply").onclick=()=>{
  showSupply=!showSupply;
+
  $("supply").classList.toggle("active",showSupply);
 
  hint(showSupply
-  ?"Зелёная территория снабжается. Оранжевая отрезана от тыла."
-  :"Режим снабжения отключён.");
+  ?"Зелёные клетки снабжаются. Оранжевые — отрезаны от тыла."
+  :"Отображение снабжения отключено.");
 };
 
-/* =========================================
+/* ==========================================
    ОДНОВРЕМЕННОЕ ДВИЖЕНИЕ
-========================================= */
+========================================== */
 
 async function moveUnits(){
  const paths=new Map();
  const stopped=new Set();
  const checked=new Set();
 
- for(const u of alive()){
-  const dest=u.side
-   ?enemyOrders.find(o=>o.id===u.id)
+ for(const u of living()){
+  const path=u.side
+   ?enemyPlan.moves.find(m=>m.id===u.id)?.path
    :orders.get(u.id);
 
-  paths.set(u.id,dest?route(u,dest):[]);
+  paths.set(u.id,path||[]);
  }
 
  for(let step=0;step<3;step++){
-  const moves=alive().map(u=>{
+  const moves=living().map(u=>{
    const path=paths.get(u.id);
 
    return {
@@ -2213,17 +3080,20 @@ async function moveUnits(){
 
   if(!moves.some(m=>!same(m.from,m.to)))break;
 
-  // Встречное движение подразделений.
   for(const a of moves.filter(m=>!m.u.side)){
    for(const b of moves.filter(m=>m.u.side)){
     if(same(a.from,b.from))continue;
 
     if(same(a.to,b.from)&&same(b.to,a.from)){
      const meet=Math.random()<.5?a.from:b.from;
-     a.to=pos(meet);
-     b.to=pos(meet);
-     stopped.add(a.u.id);
-     stopped.add(b.u.id);
+
+     if(passable(a.u,meet)&&passable(b.u,meet)){
+      a.to=pos(meet);
+      b.to=pos(meet);
+
+      stopped.add(a.u.id);
+      stopped.add(b.u.id);
+     }
     }
    }
   }
@@ -2231,7 +3101,8 @@ async function moveUnits(){
   for(const m of moves){
    if(m.u.side){
     m.revealed=m.revealed||
-     moves.some(v=>!v.u.side&&dist(v.to,m.to)<=TYPES[v.u.type].sight)||
+     moves.some(v=>!v.u.side&&
+      dist(v.to,m.to)<=TYPES[v.u.type].sight)||
      !!(recon&&dist(recon,m.to)<=1);
    }
   }
@@ -2245,6 +3116,8 @@ async function moveUnits(){
   await wait(490);
 
   for(const m of moves){
+   if(!same(m.from,m.to))m.u.fort=0;
+
    m.u.x=m.to.x;
    m.u.y=m.to.y;
   }
@@ -2268,136 +3141,252 @@ async function moveUnits(){
  }
 }
 
-/* =========================================
-   АВИАЦИЯ
-========================================= */
+/* Уничтоженные соединения */
 
-async function bombing(){
- if(!bombTarget)return;
+function removeDestroyed(){
+ for(const u of units.filter(u=>u.hp<=0)){
+  const seen=!u.side||visible(u);
+
+  losses[u.side]++;
+
+  if(seen){
+   const p=center(u);
+
+   explosion(p.x,p.y,true);
+
+   floating(p.x,p.y+18,"УНИЧТОЖЕНО","#ffb18b");
+
+   log(u.side
+    ?"Уничтожено вражеское соединение."
+    :"Потеряно "+u.number+"-е соединение.",
+    u.side?"#bcdf9e":"#ef9b80");
+  }
+
+  if(!u.side)cables.delete(u.id);
+
+  if(seen&&u.side)intel.delete(u.id);
+ }
+
+ units=living();
+}
+
+/* Артиллерия обеих сторон */
+
+async function artillery(){
+ const shots=[];
+
+ for(const [id,target] of fireOrders){
+  const u=unit(id);
+
+  if(u&&u.hp>0){
+   shots.push({u,target});
+  }
+ }
+
+ for(const shot of enemyPlan.shots){
+  const u=unit(shot.id);
+
+  if(u&&u.hp>0){
+   shots.push({u,target:pos(shot)});
+  }
+ }
+
+ if(!shots.length)return;
+
+ phase="artillery";
+ updateUI();
+
+ hint("Артиллерийская подготовка…");
+
+ for(const shot of shots){
+  const seen=!shot.u.side||visible(shot.u);
+
+  if(seen){
+   shells.push({
+    a:center(shot.u),
+    b:center(shot.target),
+    start:performance.now()
+   });
+  }
+ }
+
+ tone(130,.3,.06);
+
+ await wait(520);
+
+ shells=[];
+
+ const hits=[];
+
+ for(const {u,target} of shots){
+  const p=center(target);
+  const observed=visible(target);
+
+  u.fought=true;
+
+  if(observed||!u.side){
+   explosion(p.x,p.y);
+  }
+
+  for(const v of living().filter(v=>same(v,target))){
+   let amount=2+Math.floor(Math.random()*3);
+
+   if(ground(v)==="C"||ground(v)==="F"){
+    amount=Math.max(1,amount-1);
+   }
+
+   hits.push({v,amount});
+
+   if(v.side!==u.side)u.xp++;
+
+   if(!v.side){
+    log(u.side
+     ?"Вражеский обстрел позиции "+coord(target)+"."
+     :"Под собственный обстрел попали наши войска!",
+     "#edaa82");
+   }
+  }
+ }
+
+ for(const {v,amount} of hits){
+  damage(v,amount,9);
+  v.fort=Math.max(0,v.fort-1);
+
+  if(!v.side||visible(v)){
+   const p=center(v);
+   floating(p.x,p.y-25,"−"+amount,"#ffd185");
+  }
+ }
+
+ await wait(600);
+
+ removeDestroyed();
+ updateIntel();
+}
+
+/* Авиация обеих сторон */
+
+async function airStrike(target,s){
+ if(!target)return;
 
  phase="bombing";
  updateUI();
 
- const target=pos(bombTarget);
  const p=center(target);
 
- plane={target:p,start:performance.now()};
+ plane={
+  target:p,
+  side:s,
+  start:performance.now()
+ };
 
- bombReady=turn+3;
+ hint(s
+  ?"Обнаружена вражеская авиация!"
+  :"Наши бомбардировщики заходят на цель…");
 
- hint("Бомбардировщики заходят на цель…");
+ if(s){
+  log("Воздушная тревога!","#ffae82");
+  tone(210,.4);
+ }else{
+  bombReady=turn+3;
+ }
 
- await wait(1100);
+ await wait(900);
 
- for(let i=0;i<6;i++){
+ for(let i=0;i<5;i++){
   explosion(
-   p.x+(Math.random()-.5)*75,
-   p.y+(Math.random()-.5)*75,
+   p.x+(Math.random()-.5)*67,
+   p.y+(Math.random()-.5)*67,
    i%2===0
   );
 
   await wait(85);
  }
 
+ const victims=living().filter(u=>same(u,target));
  const known=visible(target);
- const victims=alive().filter(u=>same(u,target));
 
  for(const u of victims){
-  let damage=3+Math.floor(Math.random()*4);
+  let amount=3+Math.floor(Math.random()*3);
 
-  if(["F","C"].includes(ground(u)))damage--;
+  if(["F","C","P"].includes(ground(u)))amount--;
 
-  damage=Math.min(damage,u.hp);
-  u.hp-=damage;
+  amount=Math.min(u.hp,amount);
+
+  damage(u,amount,12);
   u.fort=Math.max(0,u.fort-1);
 
   if(!u.side||known){
-   floating(p.x,p.y-25,"−"+damage,"#ffda93");
+   floating(p.x,p.y-25,"−"+amount,"#ffdc9e");
   }
 
   if(!u.side){
-   log("Под авиаудар попала наша "+u.number+"-я дивизия!","#ed9881");
+   log(s
+    ?"Авиаудар по "+u.number+"-му соединению."
+    :"Свои войска попали под авиаудар!",
+    "#ed9d82");
   }
  }
 
- log(known
-  ?"Авиаудар выполнен. Поражено дивизий: "+victims.length+"."
-  :"Авиаудар выполнен. Результаты неизвестны.",
-  "#cbbd96");
+ if(!s){
+  log(known
+   ?"Авиаудар выполнен. Поражено соединений: "+victims.length+"."
+   :"Авиаудар выполнен. Результаты неизвестны.");
+ }
 
- await wait(600);
+ await wait(480);
 
  plane=null;
- bombTarget=null;
+
  removeDestroyed();
  updateIntel();
 }
 
-/* =========================================
-   НАЗЕМНЫЕ СРАЖЕНИЯ
-========================================= */
+/* Наземные и морские сражения */
 
-function power(group,origins){
+function battlePower(group,origins){
  return group.reduce((sum,u)=>{
-  let value=u.hp*foodFactor(u);
+  let value=u.hp*foodFactor(u)*moraleFactor(u);
 
-  const terrain=ground(u);
+  value*=1+Math.min(5,Math.floor(u.xp/3))*.045;
+
+  const t=ground(u);
   const defending=same(origins.get(u.id),u);
 
-  if(defending){
-   value*=1+TERRAIN[terrain].def+u.fort*.1;
+  if(defending&&u.type!=="N"){
+   value*=1+TERRAIN[t].def+u.fort*.1;
   }
 
   if(u.type==="T"){
-   if(terrain===".")value*=1.25;
-   if(terrain==="F")value*=.72;
-   if(terrain==="C")value*=.8;
+   if([".","D"].includes(t))value*=1.25;
+   if(t==="F")value*=.72;
+   if(t==="C")value*=.8;
   }
 
   if(u.type==="G")value*=1.1;
+  if(u.type==="J"&&["P","H"].includes(t))value*=1.35;
+  if(u.type==="A")value*=.7;
 
   return sum+value;
  },0);
 }
 
-function damageGroup(group,damage){
- for(let i=0;i<damage;i++){
+function damageGroup(group,amount){
+ for(let i=0;i<amount;i++){
   const valid=group.filter(u=>u.hp>0);
+
   if(!valid.length)break;
 
-  const victim=valid[Math.floor(Math.random()*valid.length)];
-  victim.hp--;
+  const u=valid[Math.floor(Math.random()*valid.length)];
+
+  damage(u,1);
  }
-}
-
-function removeDestroyed(){
- for(const u of units.filter(u=>u.hp<=0)){
-  const seen=!u.side||visible(u);
-  const p=center(u);
-
-  losses[u.side]++;
-
-  if(seen){
-   explosion(p.x,p.y,true);
-   floating(p.x,p.y+18,"УНИЧТОЖЕНА","#ffb08e");
-
-   log(u.side
-    ?"Уничтожена вражеская дивизия."
-    :"Потеряна "+u.number+"-я дивизия.",
-    u.side?"#b9dd9d":"#ed9b83");
-  }
-
-  if(!u.side)cables.delete(u.id);
-  if(seen&&u.side)intel.delete(u.id);
- }
-
- units=alive();
 }
 
 function retreat(u,origin){
- const candidates=around(u,1)
-  .filter(p=>!same(p,u))
-  .filter(p=>!alive().some(v=>v.side!==u.side&&same(v,p)))
+ const list=near(u)
+  .filter(p=>!same(p,u)&&passable(u,p))
+  .filter(p=>!living().some(v=>v.side!==u.side&&same(v,p)))
   .map(p=>{
    let score=dist(p,origin)*4;
 
@@ -2410,13 +3399,13 @@ function retreat(u,origin){
   })
   .sort((a,b)=>a.score-b.score);
 
- if(!candidates.length){
-  u.hp=0;
+ if(!list.length){
+  damage(u,u.hp);
   return;
  }
 
- u.x=candidates[0].x;
- u.y=candidates[0].y;
+ u.x=list[0].x;
+ u.y=list[0].y;
  u.fort=0;
 }
 
@@ -2426,56 +3415,66 @@ async function combat(origins){
 
  const battles=[];
 
- for(const p of cells()){
+ for(const p of all){
   const a=ours().filter(u=>same(u,p));
   const b=enemy().filter(u=>same(u,p));
 
-  if(a.length&&b.length){
-   battles.push({a,b,p});
+  if(!a.length||!b.length)continue;
 
-   const c=center(p);
-   explosion(c.x,c.y);
-   floating(c.x,c.y-35,"БОЙ!","#ffdf85");
-  }
+  battles.push({a,b,p});
+
+  const c=center(p);
+
+  explosion(c.x,c.y);
+  floating(c.x,c.y-33,"БОЙ!","#ffe184");
  }
 
  if(!battles.length)return;
 
  hint("Боевых столкновений: "+battles.length+".");
 
- await wait(650);
+ await wait(600);
 
  const retreating=[];
 
- for(const battle of battles){
-  const {a,b,p}=battle;
-  const c=center(p);
-
-  const ap=power(a,origins)*(.9+Math.random()*.2);
-  const bp=power(b,origins)*(.9+Math.random()*.2);
+ for(const {a,b,p} of battles){
+  const ap=battlePower(a,origins)*(.9+Math.random()*.2);
+  const bp=battlePower(b,origins)*(.9+Math.random()*.2);
 
   const win=ap>=bp;
 
   const winners=win?a:b;
   const losers=win?b:a;
 
-  damageGroup(winners,Math.max(1,Math.round(Math.min(ap,bp)*.17)));
-  damageGroup(losers,Math.max(2,Math.round(Math.max(ap,bp)*.38)));
+  damageGroup(winners,Math.max(1,Math.round(Math.min(ap,bp)*.16)));
+  damageGroup(losers,Math.max(2,Math.round(Math.max(ap,bp)*.37)));
+
+  for(const u of winners){
+   u.fought=true;
+   u.morale=clamp(u.morale+9,0,100);
+   u.xp+=2;
+  }
 
   for(const u of losers){
+   u.fought=true;
+   u.morale=clamp(u.morale-15,0,100);
+   u.xp++;
+
    if(u.hp>0)retreating.push(u);
   }
+
+  const c=center(p);
 
   explosion(c.x,c.y);
 
   floating(c.x,c.y-20,win?"УСПЕХ":"ОТХОД",
-   win?"#d7ef9f":"#ffad91");
+   win?"#d6f09f":"#ffac8d");
 
   const place=objectives.find(o=>same(o,p));
 
   log((place?place.name:coord(p))+
    (win?": противник отступает.":": наши войска отступают."),
-   win?"#b5d89b":"#ef9982");
+   win?"#b7de99":"#ed9b81");
  }
 
  for(const u of retreating){
@@ -2488,68 +3487,156 @@ async function combat(origins){
 
  updateIntel();
 
- await wait(1000);
+ await wait(950);
 }
 
-/* =========================================
-   ЗАВЕРШЕНИЕ ХОДА
-========================================= */
+function resolveMorale(){
+ for(const u of living()){
+  if(u.morale>=20||Math.random()>.42)continue;
+
+  const options=neighbours(u)
+   .filter(p=>passable(u,p))
+   .filter(p=>owner[p.y][p.x]===u.side)
+   .filter(p=>!living().some(v=>v.side!==u.side&&same(v,p)))
+   .sort((a,b)=>u.side?b.x-a.x:a.x-b.x);
+
+  if(!options.length)continue;
+
+  u.x=options[0].x;
+  u.y=options[0].y;
+  u.fort=0;
+  u.morale=Math.min(30,u.morale+7);
+
+  if(!u.side){
+   log("Паника! "+u.number+"-е соединение самовольно отошло.",
+    "#f3a080");
+
+   extendCable(u);
+
+   const p=center(u);
+   floating(p.x,p.y-25,"ПАНИКА","#ffc27c");
+  }
+ }
+}
+
+/* Условия победы */
+
+function evaluateMission(){
+ const held=objectives.filter(o=>!o.owner).length;
+ const special=objectives[1];
+
+ if(!ours().some(u=>u.type!=="N")){
+  return {win:false,reason:"Все наши сухопутные соединения потеряны."};
+ }
+
+ if(!enemy().some(u=>u.type!=="N")){
+  return {win:true,reason:"Сухопутные соединения противника разгромлены."};
+ }
+
+ if(L.type==="capture"&&held===3){
+  return {win:true,reason:"Все ключевые населённые пункты заняты."};
+ }
+
+ if(L.type==="relief"){
+  const linkedCity=special.owner===0&&
+   supplies[0].has(key(special.x,special.y));
+
+  streak=linkedCity?streak+1:0;
+
+  if(streak>=2){
+   return {win:true,reason:"Блокада города снята. Снабжение восстановлено."};
+  }
+ }
+
+ if(L.type==="blockade"){
+  if(special.owner===0){
+   return {win:true,reason:"Обозначенный город занят."};
+  }
+
+  const isolated=!supplies[1].has(key(special.x,special.y));
+
+  streak=isolated?streak+1:0;
+
+  if(streak>=2){
+   return {win:true,reason:"Город блокирован. Задача выполнена."};
+  }
+ }
+
+ if(turn>=L.turns){
+  if(L.type==="hold"){
+   return {
+    win:held>=2,
+    reason:"Удержано позиций: "+held+" из 3."
+   };
+  }
+
+  return {win:false,reason:"Истекло время, отведённое на операцию."};
+ }
+
+ return null;
+}
+
+/* Основной ход */
 
 async function resolveTurn(){
  if(phase!=="planning")return;
 
  phase="moving";
  selected=null;
- mode="";
  drag=null;
+ mode="";
 
  updateUI();
 
  const origins=new Map(
-  alive().map(u=>[u.id,pos(u)])
+  living().map(u=>[u.id,pos(u)])
  );
 
- hint("Обе стороны одновременно исполняют приказы…");
+ const ownBomb=bombTarget?pos(bombTarget):null;
+ const hostileBomb=enemyPlan.bomb;
+
+ hint("Обе стороны исполняют заранее отданные приказы…");
 
  await moveUnits();
 
- await bombing();
+ await artillery();
+
+ if(ownBomb)await airStrike(ownBomb,0);
+
+ bombTarget=null;
+
+ if(hostileBomb)await airStrike(hostileBomb,1);
 
  await combat(origins);
 
- for(const u of alive()){
-  if(same(origins.get(u.id),u)){
+ for(const u of living()){
+  if(u.type==="N")continue;
+
+  if(same(origins.get(u.id),u)&&!u.fought){
    u.fort=Math.min(4,u.fort+1);
-  }else{
+  }else if(!same(origins.get(u.id),u)){
    u.fort=0;
   }
  }
 
- captureTerritory();
- calculateSupply(true);
- removeDestroyed();
+ resolveMorale();
 
+ updateFront();
+ updateSupply(true);
+
+ removeDestroyed();
  repairCables();
 
  updateIntel();
+
+ const result=evaluateMission();
+
  updateUI();
 
  await wait(650);
 
- const held=objectives.filter(o=>!o.owner).length;
-
- if(!ours().length){
-  finish(false,"Все наши дивизии уничтожены.");
-  return;
- }
-
- if(!enemy().length){
-  finish(true,"Все вражеские дивизии разгромлены.");
-  return;
- }
-
- if(turn>=mission[1]){
-  finish(held>=2,"Удержано ключевых позиций: "+held+" из 3.");
+ if(result){
+  finish(result.win,result.reason);
   return;
  }
 
@@ -2557,9 +3644,33 @@ async function resolveTurn(){
  startTurn();
 }
 
-/* =========================================
-   РЕЗУЛЬТАТЫ И КАМПАНИЯ
-========================================= */
+/* ==========================================
+   КАМПАНИЯ И ВЕТЕРАНЫ
+========================================== */
+
+function collectVeterans(win){
+ const veterans=ours().map(u=>{
+  return {
+   type:u.type,
+   number:u.number,
+   hp:Math.min(u.max,u.hp+Math.ceil(u.max*.35)),
+   morale:clamp(u.morale+20,45,100),
+   xp:u.xp+(win?1:0),
+   battles:u.battles+1,
+   wins:u.wins+(win?1:0)
+  };
+ });
+
+ // Флотилии, не участвовавшие в сухопутной операции,
+ // остаются в резерве кампании.
+ if(!["coast","river"].includes(L.land)){
+  for(const v of stageRoster.filter(v=>v.type==="N")){
+   veterans.push(v);
+  }
+ }
+
+ return veterans;
+}
 
 function finish(win,reason){
  phase="finished";
@@ -2568,24 +3679,33 @@ function finish(win,reason){
  $("result").style.display="flex";
 
  $("resultTitle").textContent=win?"ПОБЕДА":"ПОРАЖЕНИЕ";
- $("resultTitle").style.color=win?"#e3ca8c":"#ec9981";
+ $("resultTitle").style.color=win?"#e5c984":"#ec9980";
 
- $("resultText").innerHTML=`
+ let html=`
   ${reason}<br><br>
   Проведено ходов: ${turn}<br>
-  Потеряно наших дивизий: ${losses[0]}<br>
-  Потеряно противником: ${losses[1]}<br>
-  В окружении: ${ours().filter(u=>!u.supplied).length}
+  Потеряно наших соединений: ${losses[0]}<br>
+  Уничтожено вражеских: ${losses[1]}<br>
+  Потери нашего личного состава: ${number(casualties[0])}<br>
+  Потери противника: ${number(casualties[1])}<br>
+  Уцелело соединений: ${ours().length}
  `;
 
+ $("resultText").innerHTML=html;
+
  $("next").style.display="inline-block";
+
+ tone(win?620:160,.5,.075);
 
  if(!campaign){
   $("again").textContent="Переиграть";
   $("again").onclick=()=>loadLevel(level);
 
   $("next").textContent="Следующая операция →";
-  $("next").style.display=win&&level<10?"inline-block":"none";
+
+  $("next").style.display=win&&level<missions.length-1
+   ?"inline-block":"none";
+
   $("next").onclick=()=>loadLevel(level+1);
 
   return;
@@ -2593,6 +3713,9 @@ function finish(win,reason){
 
  if(win)campaign.wins++;
  else campaign.losses++;
+
+ campaign.casualties+=casualties[0];
+ campaign.roster=collectVeterans(win);
 
  const nextIndex=level+(win?1:-1);
 
@@ -2602,12 +3725,13 @@ function finish(win,reason){
    :"КАМПАНИЯ ПРОИГРАНА";
 
   $("resultText").innerHTML=`
-   ${win?"Противник отброшен с последнего рубежа!":
-    "Последний рубеж обороны потерян."}
+   ${win?"Последний вражеский рубеж пал!":
+    "Последняя оборонительная позиция потеряна."}
    <br><br>
-   Всего побед: ${campaign.wins}<br>
-   Всего поражений: ${campaign.losses}<br>
-   Всего сражений: ${campaign.wins+campaign.losses}
+   Побед: ${campaign.wins}<br>
+   Поражений: ${campaign.losses}<br>
+   Всего сражений: ${campaign.wins+campaign.losses}<br>
+   Общие потери личного состава: ${number(campaign.casualties)}
   `;
 
   saved=null;
@@ -2620,14 +3744,14 @@ function finish(win,reason){
 
   $("again").onclick=()=>{
    campaign=null;
-   loadLevel(4);
+   loadLevel(5);
   };
 
   return;
  }
 
  campaign.index=nextIndex;
- save();
+ saveCampaign();
 
  $("resultText").innerHTML+=`
   <br><br>
@@ -2636,41 +3760,42 @@ function finish(win,reason){
     "Командование приказало отступить."}
   </b>
   <br><br>
-  Следующий участок фронта:<br>
-  <b class="gold">${missions[nextIndex][0]}</b>
+  Уцелевшие соединения получат пополнение.
+  <br>
+  Следующая операция:<br>
+  <b class="gold">${missions[nextIndex].title}</b>
  `;
 
  $("again").textContent="Выйти из кампании";
 
  $("again").onclick=()=>{
   campaign=null;
-  loadLevel(4);
+  loadLevel(5);
  };
 
- $("next").textContent=win?"Продолжить наступление →":"Отступить →";
+ $("next").textContent=win
+  ?"Продолжить наступление →"
+  :"Отступить на новый рубеж";
 
  $("next").onclick=()=>loadLevel(nextIndex);
 }
 
-/* =========================================
-   СПРАВОЧНИК
-========================================= */
+/* ==========================================
+   СПРАВОЧНИК И СПИСОК АРМИИ
+========================================== */
+
+function openDialog(title){
+ $("dialogTitle").textContent=title;
+ $("dialogContent").innerHTML="";
+ $("dialog").style.display="flex";
+}
 
 function openGuide(){
- const descriptions={
-  I:"Универсальное соединение для удержания позиций.",
-  T:"Сильна в полях, менее эффективна в лесах и городах.",
-  M:"Подвижное соединение для быстрой переброски.",
-  G:"Повышенная боеспособность и стойкость.",
-  R:"Увеличенная дальность движения и наблюдения."
- };
+ openDialog("Справочник командующего");
 
- const box=$("guideContent");
- box.innerHTML="";
+ const container=$("dialogContent");
 
- for(const type of Object.keys(TYPES)){
-  const t=TYPES[type];
-
+ for(const [type,t] of Object.entries(TYPES)){
   const row=document.createElement("div");
   row.className="guideRow";
 
@@ -2679,14 +3804,11 @@ function openGuide(){
   icon.height=72;
 
   token(icon.getContext("2d"),{
-   type,
-   number:44,
+   type,number:44,
    side:0,
-   hp:t.hp,
-   max:t.hp,
-   food:5,
-   fort:0,
-   supplied:true
+   hp:t.hp,max:t.hp,
+   food:5,fort:0,
+   supplied:true,morale:80
   },50,38,1.15);
 
   const text=document.createElement("div");
@@ -2694,100 +3816,266 @@ function openGuide(){
   text.innerHTML=`
    <b class="gold">${t.name}</b><br>
    <span class="small">
-    ${descriptions[type]}<br>
+    ${t.desc}<br>
+    Численность: ${number(t.men)}<br>
     Сила: ${t.hp} • Ход: ${t.move} • Обзор: ${t.sight}
    </span>
   `;
 
   row.append(icon,text);
-  box.append(row);
+  container.append(row);
  }
 
- box.insertAdjacentHTML("beforeend",`
+ container.insertAdjacentHTML("beforeend",`
   <hr>
-  <div class="label">Обозначения</div>
 
-  <p><b class="gold">?</b> — последняя известная позиция врага.</p>
+  <div class="label">Условные обозначения</div>
+
+  <p><b class="gold">?</b> — устаревшие сведения о противнике.</p>
   <p><b class="gold">⚑</b> — ключевой населённый пункт.</p>
-  <p><b class="gold">×</b> — повреждение телефонного кабеля.</p>
-  <p><b class="gold">◎</b> — назначенная цель бомбардировки.</p>
-  <p><b class="gold">★ ШТАБ</b> — источник телефонной связи.</p>
-  <p>Жёлтые деления над дивизией — запас продовольствия.</p>
-  <p>Коричневые дуги вокруг дивизии — степень окапывания.</p>
+  <p><b class="gold">×</b> — обрыв телефонного кабеля.</p>
+  <p><b class="gold">◎</b> — цель авиации или артиллерии.</p>
+  <p><b class="gold">!</b> — низкая мораль.</p>
+  <p>Жёлтые деления — продовольствие.</p>
+  <p>Коричневые дуги — окопы.</p>
 
   <hr>
-  <div class="label">Снабжение</div>
+
+  <div class="label">Мораль и опыт</div>
+
   <p class="small">
-   Снабжение поступает с левого края карты через непрерывную
-   цепочку своей территории. Соединение по диагонали не считается.
-   В окружении расходуется одна единица продовольствия за ход.
-   При восстановлении снабжения пополняются две единицы за ход.
-   При нулевом запасе дивизия теряет одну единицу боеспособности.
+   Высокая мораль повышает эффективность.
+   При морали ниже 20% соединение может самовольно отступить.
+   Опыт даёт до пяти звёзд ветерана.
+   Каждая звезда повышает эффективность на 4,5%.
   </p>
 
-  <div class="label">Телефонная связь</div>
+  <div class="label">Продовольствие</div>
+
   <p class="small">
-   При пересечении кабеля врагом вероятность разрыва составляет 35%.
-   Для ремонта необходимо закончить ход своей дивизией в клетке разрыва.
-   Радиосвязь доступна раз в три хода и действует один ход.
+   Снабжение поступает через непрерывную цепочку своих клеток
+   от левого края карты. Диагональная связь не учитывается.
+   Без снабжения расходуется одна единица продовольствия за ход.
+   При восстановлении сообщения с тылом поступают две единицы.
+   При голоде снижаются боеспособность и мораль.
   </p>
 
-  <div class="label">Укрепления</div>
+  <div class="label">Связь</div>
+
   <p class="small">
-   Дивизия, оставшаяся на позиции, получает +10% к обороне за ход.
-   Максимальный бонус +40%. При перемещении укрепления теряются.
+   Вероятность повреждения пересечённого кабеля — 35%.
+   Для ремонта приведите сухопутное соединение к месту повреждения.
+   Аварийное радио позволяет временно управлять одной дивизией
+   раз в три хода.
   </p>
 
-  <div class="label">Авиация</div>
+  <div class="label">Артиллерия и авиация</div>
+
   <p class="small">
-   Разведка доступна каждый ход. Бомбардировка доступна раз в три хода.
-   Удар выполняется после движения дивизий и может задеть свои войска.
+   Выберите артиллерию или корабль и нажмите «Обстрел».
+   За один ход можно либо перемещаться, либо вести обстрел.
+   Бомбардировщики доступны раз в три хода.
+   Удары выполняются после передвижения войск.
+   Возможно поражение собственных подразделений.
   </p>
 
-  <div class="label">Условия победы</div>
+  <div class="label">Местность</div>
+
   <p class="small">
-   Удержите две ключевые позиции из трёх к концу сражения
-   или уничтожьте все дивизии противника.
-   В кампании победа продвигает фронт, а поражение отбрасывает его назад.
+   Лес: +30% к обороне.<br>
+   Высота: +35%.<br>
+   Деревня: +25%.<br>
+   Город: +50%.<br>
+   Горы: +45%, доступны горнострелкам.<br>
+   Реки пересекаются сухопутными войсками по мостам.<br>
+   Морские и речные клетки доступны флотилиям.
+  </p>
+
+  <div class="label">Кампания</div>
+
+  <p class="small">
+   Победа продвигает фронт, поражение отбрасывает назад.
+   Уцелевшие соединения сохраняют опыт и получают пополнение
+   до 35% от полной боеспособности между операциями.
+   Уничтоженные соединения заменяются новобранцами.
   </p>
 
   <div class="label">Управление</div>
+
   <p class="small">
-   ЛКМ — выбор и назначение приказа.<br>
-   Перетаскивание — перемещение дивизии.<br>
-   ПКМ — отмена приказа выбранной дивизии.<br>
-   Enter — завершение хода.<br>
-   Escape — отмена выбора.<br>
+   ЛКМ — выбрать соединение и назначить движение.<br>
+   Перетаскивание — отдать приказ.<br>
+   ПКМ — отменить приказ выбранного соединения.<br>
+   Enter — завершить ход.<br>
+   Escape — отменить выбор.<br>
    F — отображение фронта.<br>
-   S — карта снабжения.<br>
-   C — телефонные кабели.
+   S — снабжение.<br>
+   C — телефонные кабели.<br>
+   H — справочник.
   </p>
  `);
+}
 
- $("guideOverlay").style.display="flex";
+function openRoster(){
+ openDialog("Состав армии");
+
+ const container=$("dialogContent");
+
+ for(const u of ours()){
+  const row=document.createElement("div");
+
+  row.className="guideRow";
+
+  const icon=document.createElement("canvas");
+
+  icon.width=100;
+  icon.height=72;
+
+  token(icon.getContext("2d"),u,50,38,1.05);
+
+  const text=document.createElement("div");
+
+  text.innerHTML=`
+   <b class="gold">${u.number}. ${TYPES[u.type].name}</b><br>
+   <span class="gold">${stars(u)}</span>
+   <span class="small">
+    • ${coord(u)}<br>
+    Личный состав: ${number(personnel(u))}<br>
+    Мораль: ${Math.round(u.morale)}% • Продовольствие: ${u.food}/5<br>
+    Сражений: ${u.battles} • Побед: ${u.wins}<br>
+    ${u.supplied?"Снабжение в норме":"Нет снабжения"} •
+    ${linked(u)?"Связь есть":"Нет связи"}
+   </span>
+  `;
+
+  row.append(icon,text);
+  container.append(row);
+ }
+
+ container.insertAdjacentHTML("beforeend",`
+  <hr>
+  <b class="gold">Всего личного состава:
+   ${number(ours().reduce((n,u)=>n+personnel(u),0))}
+  </b>
+ `);
 }
 
 $("guide").onclick=openGuide;
+$("roster").onclick=openRoster;
 
-$("closeGuide").onclick=()=>{
- $("guideOverlay").style.display="none";
+$("close").onclick=()=>{
+ $("dialog").style.display="none";
 };
 
-$("guideOverlay").onclick=e=>{
- if(e.target===$("guideOverlay")){
-  $("guideOverlay").style.display="none";
+$("dialog").onclick=e=>{
+ if(e.target===$("dialog")){
+  $("dialog").style.display="none";
  }
 };
 
-/* =========================================
-   ЗАПУСК И ОБРАБОТЧИКИ
-========================================= */
+/* ==========================================
+   ЗАГРУЗКА ОПЕРАЦИИ
+========================================== */
+
+function loadLevel(i){
+ level=i;
+ L=missions[i];
+ turn=1;
+ phase="loading";
+
+ $("result").style.display="none";
+ $("dialog").style.display="none";
+ $("level").value=i;
+ $("log").innerHTML="";
+
+ $("title").textContent=String(i+1).padStart(2,"0")+". "+L.title;
+
+ $("brief").textContent=
+  "1944 год • "+landNames[L.land]+
+  " • "+taskNames[L.type]+
+  " • "+L.turns+" ходов";
+
+ commander=[
+  "Осторожный",
+  "Решительный",
+  "Манёвренный",
+  "Сбалансированный"
+ ][i%4];
+
+ losses=[0,0];
+ casualties=[0,0];
+ streak=0;
+
+ particles=[];
+ texts=[];
+ smokes=[];
+ shells=[];
+
+ plane=null;
+ movement=null;
+
+ bombReady=1;
+ radioReady=1;
+ enemyBombReady=2;
+ radioId=null;
+
+ hover=null;
+ drag=null;
+ selected=null;
+ mode="";
+ recon=null;
+ bombTarget=null;
+ focus=1;
+
+ makeTerrain();
+ setupUnits();
+
+ intel=new Map();
+ enemyIntel=new Map();
+
+ for(const u of enemy()){
+  intel.set(u.id,{
+   ...pos(u),type:u.type,hp:u.hp,turn:0
+  });
+ }
+
+ for(const u of ours()){
+  enemyIntel.set(u.id,{
+   ...pos(u),type:u.type,hp:u.hp,turn:0
+  });
+ }
+
+ buildCables();
+ updateSupply(false);
+ createBackground();
+
+ log("Штаб развёрнут. Начало операции «"+L.title+"».");
+ log("Задача: "+missionText(),"#e0c383");
+
+ if(L.type==="relief"){
+  log("Получено донесение из окружённого города.","#eea783");
+ }
+
+ if(L.land==="coast"){
+  log("Флотилия прибыла к побережью.","#a4cce0");
+ }
+
+ if(L.land==="mountain"){
+  log("В распоряжение командования переданы горнострелки.");
+ }
+
+ startTurn();
+}
+
+/* ==========================================
+   ОБРАБОТЧИКИ И ЗАПУСК
+========================================== */
 
 missions.forEach((m,i)=>{
  const option=document.createElement("option");
 
  option.value=i;
- option.textContent=String(i+1).padStart(2,"0")+". "+m[0];
+ option.textContent=String(i+1).padStart(2,"0")+". "+m.title;
 
  $("level").append(option);
 });
@@ -2796,29 +4084,36 @@ $("level").onchange=e=>{
  if(!campaign)loadLevel(Number(e.target.value));
 };
 
-$("restart").onclick=()=>{
- loadLevel(level);
-};
+$("restart").onclick=()=>loadLevel(level);
 
 $("campaign").onclick=()=>{
- if(saved&&!confirm("Заменить текущую сохранённую кампанию?"))return;
+ if(saved&&!confirm("Начать новую кампанию и заменить сохранение?")){
+  return;
+ }
 
- campaign={index:4,wins:0,losses:0};
+ campaign={
+  index:5,
+  wins:0,
+  losses:0,
+  casualties:0,
+  serial:1,
+  roster:[]
+ };
 
- save();
- loadLevel(4);
+ saveCampaign();
+ loadLevel(5);
 
- log("Начало кампании. Лето 1944 года.","#e2c386");
+ log("Начало кампании. Лето 1944 года.","#e5c886");
 };
 
 $("continue").onclick=()=>{
  if(!saved)return;
 
- campaign={...saved};
+ campaign=JSON.parse(JSON.stringify(saved));
 
  loadLevel(campaign.index);
 
- log("Кампания продолжена.","#e2c386");
+ log("Кампания продолжена.","#e1c685");
 };
 
 $("single").onclick=()=>{
@@ -2829,10 +4124,11 @@ $("single").onclick=()=>{
 $("end").onclick=resolveTurn;
 
 document.addEventListener("keydown",e=>{
- if($("guideOverlay").style.display==="flex"){
+ if($("dialog").style.display==="flex"){
   if(e.key==="Escape"){
-   $("guideOverlay").style.display="none";
+   $("dialog").style.display="none";
   }
+
   return;
  }
 
@@ -2844,20 +4140,25 @@ document.addEventListener("keydown",e=>{
   selected=null;
   drag=null;
   mode="";
+
   updateUI();
  }
 
  if(e.key==="Enter"&&!e.repeat&&e.target.tagName!=="BUTTON"){
   e.preventDefault();
+
+  initAudio();
+
   resolveTurn();
  }
 
  if(e.code==="KeyF")$("front").click();
  if(e.code==="KeyS")$("supply").click();
  if(e.code==="KeyC")$("wire").click();
+ if(e.code==="KeyH")openGuide();
 });
 
-loadLevel(4);
+loadLevel(5);
 requestAnimationFrame(draw);
 
 </script>
